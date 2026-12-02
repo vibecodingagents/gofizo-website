@@ -1,0 +1,17 @@
+---
+interface Props { symbol?: boolean; }
+const { symbol = false } = Astro.props;
+// Display the owner's original transparent image inside a fitted viewport.
+// The uploaded WebP is preserved unchanged, including its colours and lettering.
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  class:list={['brand-logo', { 'brand-logo-symbol': symbol }]}
+  viewBox={symbol ? '80 776 500 496' : '80 776 1888 496'}
+  width={symbol ? 36 : 190}
+  height={symbol ? 36 : 50}
+  role="img"
+  aria-label="GoFizo"
+>
+  <image href="/gofizo-logo.webp" width="2048" height="2048" />
+</svg>

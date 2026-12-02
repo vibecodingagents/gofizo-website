@@ -1,0 +1,242 @@
+[
+  {
+    "id": 5128581,
+    "name": "New York City",
+    "region": "New York",
+    "countryCode": "US"
+  },
+  {
+    "id": 5368361,
+    "name": "Los Angeles",
+    "region": "California",
+    "countryCode": "US"
+  },
+  {
+    "id": 4887398,
+    "name": "Chicago",
+    "region": "Illinois",
+    "countryCode": "US"
+  },
+  {
+    "id": 4699066,
+    "name": "Houston",
+    "region": "Texas",
+    "countryCode": "US"
+  },
+  {
+    "id": 5308655,
+    "name": "Phoenix",
+    "region": "Arizona",
+    "countryCode": "US"
+  },
+  {
+    "id": 4560349,
+    "name": "Philadelphia",
+    "region": "Pennsylvania",
+    "countryCode": "US"
+  },
+  {
+    "id": 4726206,
+    "name": "San Antonio",
+    "region": "Texas",
+    "countryCode": "US"
+  },
+  {
+    "id": 5391811,
+    "name": "San Diego",
+    "region": "California",
+    "countryCode": "US"
+  },
+  {
+    "id": 4684888,
+    "name": "Dallas",
+    "region": "Texas",
+    "countryCode": "US"
+  },
+  {
+    "id": 5392171,
+    "name": "San Jose",
+    "region": "California",
+    "countryCode": "US"
+  },
+  {
+    "id": 4671654,
+    "name": "Austin",
+    "region": "Texas",
+    "countryCode": "US"
+  },
+  {
+    "id": 4160021,
+    "name": "Jacksonville",
+    "region": "Florida",
+    "countryCode": "US"
+  },
+  {
+    "id": 4691930,
+    "name": "Fort Worth",
+    "region": "Texas",
+    "countryCode": "US"
+  },
+  {
+    "id": 4509177,
+    "name": "Columbus",
+    "region": "Ohio",
+    "countryCode": "US"
+  },
+  {
+    "id": 4259418,
+    "name": "Indianapolis",
+    "region": "Indiana",
+    "countryCode": "US"
+  },
+  {
+    "id": 4460243,
+    "name": "Charlotte",
+    "region": "North Carolina",
+    "countryCode": "US"
+  },
+  {
+    "id": 5391959,
+    "name": "San Francisco",
+    "region": "California",
+    "countryCode": "US"
+  },
+  {
+    "id": 5809844,
+    "name": "Seattle",
+    "region": "Washington",
+    "countryCode": "US"
+  },
+  {
+    "id": 5419384,
+    "name": "Denver",
+    "region": "Colorado",
+    "countryCode": "US"
+  },
+  {
+    "id": 4930956,
+    "name": "Boston",
+    "region": "Massachusetts",
+    "countryCode": "US"
+  },
+  {
+    "id": 2643743,
+    "name": "London",
+    "region": "England",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2655603,
+    "name": "Birmingham",
+    "region": "England",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2643123,
+    "name": "Manchester",
+    "region": "England",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2648579,
+    "name": "Glasgow",
+    "region": "Scotland",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2644688,
+    "name": "Leeds",
+    "region": "England",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2644210,
+    "name": "Liverpool",
+    "region": "England",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2650225,
+    "name": "Edinburgh",
+    "region": "Scotland",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2654675,
+    "name": "Bristol",
+    "region": "England",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2653822,
+    "name": "Cardiff",
+    "region": "Wales",
+    "countryCode": "GB"
+  },
+  {
+    "id": 2655984,
+    "name": "Belfast",
+    "region": "Northern Ireland",
+    "countryCode": "GB"
+  },
+  {
+    "id": 6167865,
+    "name": "Toronto",
+    "region": "Ontario",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6077243,
+    "name": "Montréal",
+    "region": "Quebec",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6173331,
+    "name": "Vancouver",
+    "region": "British Columbia",
+    "countryCode": "CA"
+  },
+  {
+    "id": 5913490,
+    "name": "Calgary",
+    "region": "Alberta",
+    "countryCode": "CA"
+  },
+  {
+    "id": 5946768,
+    "name": "Edmonton",
+    "region": "Alberta",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6094817,
+    "name": "Ottawa",
+    "region": "Ontario",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6183235,
+    "name": "Winnipeg",
+    "region": "Manitoba",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6325494,
+    "name": "Québec",
+    "region": "Quebec",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6324729,
+    "name": "Halifax",
+    "region": "Nova Scotia",
+    "countryCode": "CA"
+  },
+  {
+    "id": 6075357,
+    "name": "Mississauga",
+    "region": "Ontario",
+    "countryCode": "CA"
+  }
+]

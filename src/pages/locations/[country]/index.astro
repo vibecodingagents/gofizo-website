@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import LocationSearch from "@components/LocationSearch.astro";
+import { regionsFor } from "@gofizo/locations";
+import { browseState, countryFor } from "../_directory";
+
+export const prerender = false;
+const country = countryFor(Astro.params.country);
+const basePath = country ? `/locations/${country.slug}/` : "/locations/";
+const state = browseState(Astro.url, basePath, country?.count ?? 0);
+if (!country) Astro.response.status = 404;
+if (country && Astro.params.country !== country.slug) return Astro.redirect(`${basePath}${Astro.url.search}`, 301);
+if (country && state.normalizePage) return Astro.redirect(state.canonicalPath, 301);
+const regions = country ? regionsFor(country.slug) : [];
+const title = country ? `${country.name} locations | Remote digital services | GoFizo` : "Country not found | GoFizo";
+---
+
+<BaseLayout title={title} description={country ? `Browse ${country.count.toLocaleString("en-US")} locations across ${country.name}. Find remote GoFizo services, regional directories and a meeting-time planner for your city.` : "This country is not in the GoFizo location directory. Browse the United States, United Kingdom and Canada."} canonicalPath={country ? state.canonicalPath : Astro.url.pathname} noindex={!country || Boolean(state.q)} breadcrumbs={[{ name: "Locations", url: "/locations/" }, ...(country ? [{ name: country.name, url: basePath }] : [])]}>
+  {country ? <>
+    <section class="page-hero country-hero"><div class="container"><p class="eyebrow">Remote collaboration · {country.name}</p><h1>Your next digital project,<br /><span>from {country.name}.</span></h1><p>Find your region, choose your city, and start with a clear plan. Explore software, customer experiences, and automation with a remote delivery model.</p><div class="country-actions"><a class="button button-primary" href="#locations">Find your city </a><a class="button button-outline" href="/services/">Explore our services </a></div><div class="country-counts"><span>{country.count.toLocaleString("en-US")} places</span><span>{regions.length} regions</span><span>Remote service inquiries</span></div></div></section>
+    <section class="section"><div class="container"><div class="section-heading"><p class="eyebrow">Browse by region</p><h2>Find your starting point.</h2></div><div class="region-grid">{regions.map((region) => <a href={`${basePath}${region.slug}/`}><span><strong>{region.name}</strong><small>{region.count.toLocaleString("en-US")} locations</small></span></a>)}</div></div></section>
+    <section class="section location-section" id="locations"><div class="container"><LocationSearch action={basePath} country={country.slug} heading={`Explore locations in ${country.name}`} /></div></section>
+    <section class="section"><div class="container country-next"><div><p class="eyebrow">Ready to talk?</p><h2>A useful conversation starts<br />with your business goal.</h2><p>Share what you want to build, the tools you already use, and your preferred timezone. We can discuss the scope and whether the project is a fit.</p></div><a class="button button-primary" href={`/contact/?country=${country.slug}`}>Tell us about your project </a></div></section>
+  </> : <section class="page-hero"><div class="container missing-location"><p class="eyebrow">404 · Location not found</p><h1>Let's find the right place.</h1><p>This country is not in our directory. Start with the United States, United Kingdom, or Canada.</p><a class="button button-primary" href="/locations/">Browse locations </a></div></section>}
+</BaseLayout>
+
+<style>
+  .country-hero h1{max-width:58rem;font-size:clamp(2.6rem,5.8vw,5rem);line-height:1.08;letter-spacing:-.055em}.country-hero h1 span{opacity:.6}.country-hero p:not(.eyebrow){max-width:43rem;font-size:1.05rem;line-height:1.8;opacity:.75}.country-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.7rem 0}.country-counts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2rem;font-size:.78rem;opacity:.65}.region-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.region-grid a{display:flex;align-items:center;justify-content:space-between;gap:.8rem;border:1px solid rgba(140,150,180,.25);border-radius:.7rem;padding:1.1rem;color:inherit;text-decoration:none;transition:border-color .2s}.region-grid a:hover{border-color:#8362e5}.region-grid strong{font-size:.9rem;line-height:1.5}.region-grid small{display:block;opacity:.6;font-size:.72rem;margin-top:.25rem}.location-section{background:rgba(125,137,170,.035)}.country-next{display:flex;align-items:center;justify-content:space-between;gap:2rem}.country-next h2{font-size:clamp(1.7rem,2.8vw,2.5rem);letter-spacing:-.04em;line-height:1.2}.country-next p:not(.eyebrow){max-width:37rem;line-height:1.8;opacity:.7;font-size:.9rem}.country-next .button{flex-shrink:0}.missing-location{min-height:45vh}.missing-location p:not(.eyebrow){max-width:35rem;line-height:1.8;margin-bottom:2rem}@media(max-width:1050px){.region-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.country-next{align-items:start;flex-direction:column}}@media(max-width:700px){.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.region-grid{grid-template-columns:1fr}}
+</style>

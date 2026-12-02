@@ -1,0 +1,105 @@
+---
+import { COUNTRIES, cities, citiesFor, searchCities, type City } from "@gofizo/locations";
+
+interface Props {
+  action: string;
+  country?: string;
+  region?: string;
+  heading?: string;
+  showCountries?: boolean;
+}
+const { action, country, region, heading = "Find your location", showCountries = false } = Astro.props;
+const q = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 80);
+const selectedCountry = country ?? COUNTRIES.find((entry) => entry.slug === Astro.url.searchParams.get("country"))?.slug;
+const perPage = 24;
+const requestedPage = Astro.url.searchParams.get("page") ?? undefined;
+let result = searchCities({ country: selectedCountry, region, q, page: requestedPage, perPage });
+let approximate = false;
+
+function normalized(value: string): string {
+  return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+// A bounded edit-distance fallback runs on the server only when exact search is empty.
+function editDistance(a: string, b: string, maximum: number): number {
+  if (Math.abs(a.length - b.length) > maximum) return maximum + 1;
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    let minimum = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      current[j] = Math.min(current[j - 1] + 1, previous[j] + 1, previous[j - 1] + Number(a[i - 1] !== b[j - 1]));
+      minimum = Math.min(minimum, current[j]);
+    }
+    if (minimum > maximum) return maximum + 1;
+    previous = current;
+  }
+  return previous[b.length];
+}
+
+if (!result.total && q.length >= 3 && q.length <= 40) {
+  const needle = normalized(q);
+  const maximum = needle.length <= 5 ? 1 : 2;
+  const pool = selectedCountry ? citiesFor(selectedCountry, region) : cities;
+  const matches: { city: City; distance: number }[] = [];
+  for (const city of pool) {
+    if (region && city.regionSlug !== region) continue;
+    const distance = editDistance(needle, normalized(city.ascii || city.name), maximum);
+    if (distance <= maximum) matches.push({ city, distance });
+  }
+  matches.sort((a, b) => a.distance - b.distance || b.city.population - a.city.population || a.city.name.localeCompare(b.city.name) || a.city.id - b.city.id);
+  if (matches.length) {
+    approximate = true;
+    const pages = Math.max(1, Math.ceil(matches.length / perPage));
+    const parsedPage = Number(requestedPage ?? 1);
+    const page = Number.isFinite(parsedPage) ? Math.max(1, Math.min(Math.floor(parsedPage), pages)) : 1;
+    result = { items: matches.slice((page - 1) * perPage, page * perPage).map((match) => match.city), total: matches.length, pages, page };
+  }
+}
+
+function pageUrl(page: number): string {
+  const parameters = new URLSearchParams();
+  if (q) parameters.set("q", q);
+  if (showCountries && selectedCountry) parameters.set("country", selectedCountry);
+  if (page > 1) parameters.set("page", String(page));
+  const query = parameters.toString();
+  return `${action}${query ? `?${query}` : ""}`;
+}
+const numberedPages = [...new Set([1, result.page - 1, result.page, result.page + 1, result.pages])].filter((page) => page > 0 && page <= result.pages).sort((a, b) => a - b);
+const number = (value: number) => value.toLocaleString("en-US");
+---
+
+<section class="location-search" aria-labelledby="location-search-heading">
+  <div class="search-heading">
+    <div><p class="eyebrow">Explore the directory</p><h2 id="location-search-heading">{heading}</h2></div>
+    <span class="chip">{number(result.total)} {approximate ? "suggestions" : "locations"}</span>
+  </div>
+  <form class="search-form" method="get" action={action} role="search" aria-label="Search locations">
+    <label class="search-input"><span>City, town, or region</span><input type="search" name="q" value={q} placeholder="Try Toronto, Montréal, or London" maxlength="80" /></label>
+    {showCountries && <label><span>Country</span><select name="country"><option value="" selected={!selectedCountry}>All three countries</option>{COUNTRIES.map((entry) => <option value={entry.slug} selected={selectedCountry === entry.slug}>{entry.name}</option>)}</select></label>}
+    <button class="button button-primary" type="submit">Find locations </button>
+    {(q || (showCountries && selectedCountry)) && <a class="search-reset" href={action}>Clear filters</a>}
+  </form>
+
+  {approximate && <p class="match-note" role="status">No exact matches for “{q}”. These location names are the closest spelling matches. Check the region before choosing one.</p>}
+  {!approximate && q && <p class="match-note">Results for “{q}”{selectedCountry ? ` in ${COUNTRIES.find((entry) => entry.slug === selectedCountry)?.name}` : ""}. Search also recognizes names without accents.</p>}
+
+  {result.items.length ? <>
+    <div class="city-results">
+      {result.items.map((city) => <a class="city-result" href={city.url}>
+        <span><strong>{city.name}</strong><small>{city.region}, {city.countryName}</small><span class="city-timezone">{city.timezone.replaceAll("_", " ")}</span>{/\-\d+$/.test(city.slug) && <span class="city-disambiguation">{Math.abs(city.lat).toFixed(2)}°{city.lat >= 0 ? "N" : "S"}, {Math.abs(city.lon).toFixed(2)}°{city.lon >= 0 ? "E" : "W"} · place {city.id}</span>}</span>
+        <span class="city-arrow" aria-hidden="true">↗</span>
+      </a>)}
+    </div>
+    <div class="results-footer"><p>Showing {number((result.page - 1) * perPage + 1)}–{number(Math.min(result.page * perPage, result.total))} of {number(result.total)}.</p>
+      {result.pages > 1 && <nav class="pagination" aria-label="Location results pages">
+        {result.page > 1 && <a href={pageUrl(result.page - 1)} rel="prev" aria-label="Previous results page">←</a>}
+        {numberedPages.map((page, index) => <>{index > 0 && page - numberedPages[index - 1] > 1 && <span class="page-gap" aria-hidden="true">…</span>}{page === result.page ? <span class="current-page" aria-current="page" aria-label={`Page ${page}, current page`}>{page}</span> : <a href={pageUrl(page)} aria-label={`Results page ${page}`}>{page}</a>}</>)}
+        {result.page < result.pages && <a href={pageUrl(result.page + 1)} rel="next" aria-label="Next results page">→</a>}
+      </nav>}
+    </div>
+  </> : <div class="empty-search"><h3>No matching locations</h3><p>Try a shorter city name, its region, or another country. Some smaller settlements are outside this dataset.</p><a class="button button-outline" href={action}>Browse available locations</a></div>}
+</section>
+
+<style>
+  .location-search{scroll-margin-top:6rem}.search-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.6rem}.search-heading h2{margin:.35rem 0 0;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em}.search-form{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;padding:1.35rem;border:1px solid rgba(140,150,180,.2);border-radius:1.2rem;background:rgba(125,137,170,.055);margin-bottom:1.5rem}.search-form label{display:grid;gap:.5rem;font-size:.82rem;font-weight:600;min-width:12rem}.search-input{flex:1}.search-form input,.search-form select{box-sizing:border-box;width:100%;min-height:3.1rem;border:1px solid rgba(140,150,180,.3);border-radius:.6rem;background:var(--surface,#fff);color:var(--ink,#17223b);padding:.75rem .9rem;font:inherit}.search-form input:focus,.search-form select:focus{outline:3px solid rgba(93,70,220,.25);outline-offset:2px}.search-reset{font-size:.85rem;padding:.85rem .25rem;text-underline-offset:.2em}.match-note{font-size:.9rem;line-height:1.7;margin:1rem 0 1.5rem}.city-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.city-result{display:flex;align-items:start;justify-content:space-between;gap:1rem;padding:1.2rem 1.25rem;border:1px solid rgba(140,150,180,.23);border-radius:.85rem;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,background .2s}.city-result:hover{border-color:#8b70ff;background:rgba(116,85,237,.045);transform:translateY(-2px)}.city-result strong{display:block;font-size:1.02rem}.city-result small{display:block;line-height:1.5;margin-top:.35rem;opacity:.7}.city-timezone,.city-disambiguation{display:block;font-size:.7rem;line-height:1.6;margin-top:.55rem;opacity:.6}.city-disambiguation{margin-top:.2rem}.city-arrow{font-size:1.3rem;opacity:.65}.results-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem}.results-footer p{font-size:.8rem;opacity:.65}.pagination{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}.pagination a,.current-page{display:grid;min-width:2.3rem;height:2.3rem;padding:0 .3rem;place-items:center;border:1px solid rgba(140,150,180,.3);border-radius:.45rem;text-decoration:none;font-size:.8rem;color:inherit}.pagination a:hover{border-color:#7652ed}.current-page{background:#5434c5;color:white;border-color:#5434c5}.page-gap{padding:.3rem}.empty-search{border:1px dashed rgba(140,150,180,.4);border-radius:1rem;padding:2rem;line-height:1.7}.empty-search h3{margin-top:0}.empty-search .button{margin-top:.5rem}@media(max-width:900px){.city-results{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.city-results{grid-template-columns:1fr}.search-heading{align-items:start;flex-direction:column}.search-form{padding:1rem}.search-form label{width:100%}.search-form .button{width:100%}.results-footer{align-items:start;flex-direction:column}}
+</style>

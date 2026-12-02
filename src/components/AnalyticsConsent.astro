@@ -1,0 +1,16 @@
+---
+import { analyticsConfig } from '@gofizo/analytics-config';
+const { gtmId, ga4Id, enabled } = analyticsConfig;
+---
+<div id="analytics-config" hidden data-enabled={String(enabled)} data-gtm={enabled ? gtmId : ''} data-ga4={enabled ? ga4Id : ''}></div>
+<aside class="consent-panel" id="analytics-consent" role="region" aria-label="Analytics preferences" hidden>
+  <div><h2>Your privacy, your choice.</h2><p>With your permission, we use Google Analytics to understand visits and improve this website. You can change your choice at any time.</p><a href="/policy/privacy-policy/">Read our privacy policy</a><p class="consent-current" id="consent-current" aria-live="polite"></p></div>
+  <div class="consent-actions"><button class="button button-small button-outline" id="consent-reject" type="button">Essential only</button><button class="button button-small button-primary" id="consent-accept" type="button">Allow analytics</button><button class="consent-close" id="consent-close" type="button" hidden>Close preferences</button></div>
+</aside>
+<script>
+  import { initAnalytics } from '../scripts/analytics';
+  initAnalytics();
+</script>
+<style>
+  .consent-panel{position:fixed;z-index:70;left:24px;right:24px;bottom:22px;max-width:1030px;margin-inline:auto;padding:25px 28px;border:1px solid #d8e2f6;background:#fff;box-shadow:0 12px 70px #080d2033;border-radius:13px;display:flex;align-items:center;gap:35px}.consent-panel[hidden]{display:none}.consent-panel h2{font-size:1.05rem;margin-bottom:8px;letter-spacing:-.02em}.consent-panel p{font-size:.82rem;color:#52617c;line-height:1.65;max-width:590px;margin-bottom:6px}.consent-panel a{color:#295bff;text-decoration:underline;font-size:.78rem;text-underline-offset:3px}.consent-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0;max-width:280px}.consent-close{font:inherit;font-size:.75rem;color:#5c6c86;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}.consent-current{margin:4px 0 0!important;font-size:.72rem!important}.consent-panel .button{font-size:.79rem;min-height:42px;padding:10px 14px}@media(max-width:700px){.consent-panel{left:12px;right:12px;bottom:12px;padding:22px;flex-direction:column;gap:15px;align-items:stretch}.consent-actions{max-width:none;justify-content:flex-start}}
+</style>

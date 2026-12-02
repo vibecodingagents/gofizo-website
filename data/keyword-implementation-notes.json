@@ -1,0 +1,88 @@
+{
+  "updated_at": "2026-12-02",
+  "research_scope": "Qualitative service terminology and search-intent mapping. No keyword planner, Search Console export or paid keyword-volume dataset was available. Do not call this an exhaustive or volume-ranked top keyword list.",
+  "country_patterns": [
+    {
+      "country": "United States",
+      "country_code": "US",
+      "locale": "en-US",
+      "suggested_hub": "/locations/usa/",
+      "query_patterns": [
+        "{service} USA",
+        "{service} United States",
+        "{service} for US businesses"
+      ],
+      "content_note": "State remote delivery from Bengaluru accurately; do not invent a US office, local team, US registration or US client history.",
+      "route_slug": "usa"
+    },
+    {
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "locale": "en-GB",
+      "suggested_hub": "/locations/uk/",
+      "query_patterns": [
+        "{service} UK",
+        "{service} United Kingdom",
+        "{service} for UK businesses"
+      ],
+      "content_note": "Where appropriate use British spelling such as optimisation. Hreflang uses en-GB, not en-UK. Do not imply a UK office.",
+      "route_slug": "uk"
+    },
+    {
+      "country": "Canada",
+      "country_code": "CA",
+      "locale": "en-CA",
+      "suggested_hub": "/locations/canada/",
+      "query_patterns": [
+        "{service} Canada",
+        "{service} for Canadian businesses"
+      ],
+      "content_note": "Use province names to disambiguate locations. English pages do not establish French-language service capability; publish a French version only with proper translation and an actual service plan.",
+      "route_slug": "canada"
+    }
+  ],
+  "city_patterns": {
+    "query_patterns": [
+      "{primary_keyword} {city}",
+      "{primary_keyword} in {city}",
+      "{service_short} company {city}",
+      "{service_short} for {city} businesses"
+    ],
+    "recommended_visible_framing": "{service_short} for businesses in {city}, {region}",
+    "remote_service_note": "GoFizo is based in Bengaluru, India. Discuss remote delivery, communication and project requirements for your business in {city}.",
+    "possible_location_route": "/locations/{country}/{region-slug}/{city-slug}/",
+    "possible_service_location_route": "Deferred; do not generate a service-by-city Cartesian product for the initial build.",
+    "title_pattern": "{service_short} for {city} Businesses | GoFizo",
+    "implementation_caution": "Patterns are research and architecture examples, not instructions to mass-publish combinations. Keep a browseable location directory and create service-location pages only when each has distinct, useful, verified content. Do not invent city-specific business statistics, customers, offices, local phone numbers or response hours.",
+    "canonical_route_implementation": "Use lib/locations.ts only. Country URL slugs are usa, uk and canada. All colliding country/region/base-city-slug members get a GeoNames ID suffix. Store authored content by GeoNames ID."
+  },
+  "implementation_notes": [
+    "Use the primary topic naturally in the title, H1, intro and appropriate supporting content. Secondary phrases are writing guidance, not a paragraph to paste or a list that must all appear.",
+    "Do not add hidden keyword text or a meta keywords tag as an SEO tactic. Avoid repeated city-keyword strings in the footer.",
+    "Keep one clear primary page per core service. The digital-marketing page should link to the SEO page rather than duplicate its full SEO content.",
+    "Give each useful, indexable page its own descriptive title, meta description and canonical URL. Do not canonicalize every distinct city page to the homepage.",
+    "Country hubs can explain remote engagement and let visitors browse cities. A city directory is navigation; its entries do not prove there is unique content for a separate SEO landing page.",
+    "Before indexing a city landing page, add market-specific service context, confirmed delivery arrangements and original relevant information. Keep unreviewed placeholders or thin preview variants out of the sitemap and noindex them until useful content is ready.",
+    "Hreflang is for equivalent language or country variants, not for every city or unrelated service page. Use reciprocal alternates only where matching regional versions exist.",
+    "Use Organization and Service structured data only for accurate, visible facts. Use the real Bengaluru address. Do not mark remote city service areas as physical LocalBusiness branches.",
+    "Link country hubs to useful city pages, and city pages to their relevant service pages. Use visible breadcrumbs and an ordinary crawlable link structure.",
+    "Sitemaps should contain canonical, indexable, successful page URLs. Do not include noindex pages, alternate spelling duplicates or broken routes.",
+    "Measure impressions, queries, qualified inquiries and indexing after launch. Reprioritize keywords using actual Search Console and keyword-planner data when available.",
+    "The source competitor pages informed topic terminology only. No competitor rankings, results, certifications, customer stories or proprietary copy have been attributed to GoFizo."
+  ],
+  "research_urls": [
+    "https://www.gofizo.com/home",
+    "https://www.gofizo.com/services/ai-automation",
+    "https://www.gofizo.com/services/ai-automation/ai-voice-agents",
+    "https://www.gofizo.com/team",
+    "https://launchpadlab.com/services/ai-automation-services/",
+    "https://www.retellai.com/use-cases/receptionists",
+    "https://thoughtbot.com/",
+    "https://www.digitalsilk.com/web-design/",
+    "https://www.webfx.com/digital-marketing/services/",
+    "https://www.webfx.com/seo/services/",
+    "https://developers.google.com/search/docs/essentials/spam-policies",
+    "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+    "https://developers.google.com/search/docs/appearance/ai-features"
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "sourceIndexUrl": "https://www.gofizo.com/policy",
+  "sourceFetchedOn": "2026-12-02",
+  "preservationNote": "Substantive policy wording reproduced from the live published pages. HTML markup and repeated site navigation/footer removed; whitespace normalized; source list numbering retained. Existing omissions and placeholders intentionally preserved for owner review.",
+  "policies": [
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "url": "/policy/privacy-policy/",
+      "description": "Read the published GoFizo privacy policy, including information collection, use, sharing, security and contact details.",
+      "sourceUrl": "https://www.gofizo.com/policy/privacy-policy",
+      "sourceFetchedOn": "2026-12-02",
+      "sourceHtmlSha256": "da07de0ef33ce7250c64e0d00cdb3831876581ce500a2c89cb9cf0b1acb084ec",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Privacy Policy for Gofizo.com"
+        },
+        {
+          "type": "paragraph",
+          "text": "GOFIZO PRIVATE LIMITED"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gofizo.com is a part of GOFIZO PRIVATE LIMITED"
+        },
+        {
+          "type": "paragraph",
+          "text": "Effective Date: 1/1/2023"
+        },
+        {
+          "type": "paragraph",
+          "text": "At Gofizo.com, we are committed to protecting the privacy of our users. This Privacy Policy outlines how we collect, use, disclose, and safeguard personal information obtained from users of our website. Please read this policy carefully to understand our practices regarding your personal information."
+        },
+        {
+          "type": "heading",
+          "text": "Information We Collect:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 1,
+          "items": [
+            "We may collect personal information from users when they visit our website, register an account, make a purchase, fill out a form, subscribe to our newsletter, or engage in other activities on our site. The types of personal information we may collect include:"
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": 1,
+          "items": [
+            "Contact information (such as name, email address, phone number)",
+            "Billing information (such as credit card details, billing address)",
+            "Demographic information (such as age, gender, location)",
+            "User preferences and interests",
+            "Information provided through customer support inquiries or surveys"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Use of Collected Information:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 2,
+          "items": [
+            "We may use the personal information we collect for the following purposes:"
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": 1,
+          "items": [
+            "To provide and improve our products and services",
+            "To process transactions and fulfill orders",
+            "To personalize user experience and tailor content",
+            "To send periodic emails or newsletters",
+            "To respond to customer inquiries and provide support",
+            "To conduct market research and analyze user behavior",
+            "To comply with legal obligations and enforce our policies"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Information Sharing and Disclosure:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 3,
+          "items": [
+            "We understand the importance of keeping your personal information confidential. We do not sell, trade, or rent your personal information to third parties for their marketing purposes. However, we may share your information in the following circumstances:"
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": 1,
+          "items": [
+            "With trusted service providers who assist us in operating our website, conducting business activities, or servicing you (e.g., payment processors, shipping companies)",
+            "With legal authorities or law enforcement agencies when required by law or to protect our rights, safety, or the rights, safety, or property of others",
+            "In the event of a merger, acquisition, or sale of all or a portion of our assets, your personal information may be transferred as part of the transaction"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Data Security:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 4,
+          "items": [
+            "We implement appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. However, please note that no method of transmission over the Internet or electronic storage is 100% secure. We strive to protect your personal information, but we cannot guarantee absolute security."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Third-Party Links:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 5,
+          "items": [
+            "Our website may contain links to third-party websites or services. These third-party sites have their own privacy policies, and we do not assume any responsibility or liability for their activities, products, or content. We encourage you to review the privacy policies of those third parties before providing any personal information."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cookies and Tracking Technologies:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 6,
+          "items": [
+            "We may use cookies, web beacons, and other tracking technologies to enhance user experience, analyze website traffic, and collect information about user interactions with our site. You have the option to disable cookies through your browser settings, but please note that this may affect the functionality of our website."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Children's Privacy:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 7,
+          "items": [
+            "Our website is not intended for children under the age of 13. We do not knowingly collect personal information from individuals under 13 years of age. If you are a parent or guardian and believe that your child has provided us with personal information, please contact us, and we will delete that information from our records."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Updates to the Privacy Policy:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 8,
+          "items": [
+            "We reserve the right to update or modify this Privacy Policy at any time without prior notice. The updated policy will be posted on our website with the revised date. We encourage you to review this policy periodically to stay informed about how we collect, use, and protect your personal information."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contact Us:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 9,
+          "items": [
+            "If you have any questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact us at support@gofizo.com"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "Published effective date is 1/1/2023; preserve it until the owner approves a revised policy.",
+        "Owner review needed for the actual new site: contact email provider, Cloudflare hosting, optional analytics/GTM and consent choices, data handling and retention.",
+        "Published text discusses registration, purchases, billing information, newsletters and demographic data; check these against actual site behavior before production launch."
+      ]
+    },
+    {
+      "slug": "terms-of-service",
+      "title": "Terms of Service",
+      "url": "/policy/terms-of-service/",
+      "description": "Read the published GoFizo terms of service, including website use, intellectual property and other stated terms.",
+      "sourceUrl": "https://www.gofizo.com/policy/terms-of-service",
+      "sourceFetchedOn": "2026-12-02",
+      "sourceHtmlSha256": "60b81fd9d7198c2211f185c3f156ac45dfa211d0da69ed71a78fb42b544046ec",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Terms of Service for Gofizo.com"
+        },
+        {
+          "type": "paragraph",
+          "text": "These Terms of Service (\"Terms\") govern your use of the website Gofizo.com (\"Website\"), which is owned and operated by Gofizo Private Limited (\"Company\"). By accessing or using the Website, you agree to comply with these Terms. If you do not agree with these Terms, you should not use the Website."
+        },
+        {
+          "type": "heading",
+          "text": "Use of the Website:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 1,
+          "items": [
+            "a. Eligibility: You must be at least 18 years old or have reached the legal age of majority in your jurisdiction to use the Website. By accessing the Website, you represent and warrant that you meet these eligibility requirements."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "b. Account Registration: Some features of the Website may require you to create an account. When creating an account, you agree to provide accurate and complete information. You are solely responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account."
+        },
+        {
+          "type": "paragraph",
+          "text": "c. Prohibited Activities: You agree not to engage in any of the following activities:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": 1,
+          "items": [
+            "Violating any applicable laws, regulations, or third-party rights",
+            "Using the Website for any unlawful, fraudulent, or unauthorized purposes",
+            "Impersonating any person or entity or misrepresenting your affiliation with any person or entity",
+            "Interfering with the operation of the Website or any other user's enjoyment of the Website",
+            "Uploading or transmitting viruses, malware, or any other malicious code"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Intellectual Property:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 2,
+          "items": [
+            "a. Ownership: The Company retains all rights, title, and interest in and to the Website, including all content, logos, designs, trademarks, and other intellectual property. You acknowledge that you do not acquire any ownership rights by using the Website."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "b. Limited License: Subject to your compliance with these Terms, the Company grants you a limited, non-exclusive, non-transferable license to access and use the Website for personal, non-commercial purposes."
+        },
+        {
+          "type": "paragraph",
+          "text": "c. Prohibited Use: You may not modify, distribute, reproduce, publicly display or perform, or create derivative works based on any part of the Website or its content without the Company's prior written consent."
+        },
+        {
+          "type": "heading",
+          "text": "Disclaimer of Warranties:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 3,
+          "items": [
+            "The Website is provided on an \"as is\" and \"as available\" basis. The Company does not make any warranties or representations, express or implied, regarding the Website, including but not limited to the accuracy, completeness, reliability, or availability of the content."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Limitation of Liability:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 4,
+          "items": [
+            "To the maximum extent permitted by law, the Company and its officers, directors, employees, or agents shall not be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in connection with your use of the Website or reliance on any information provided."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Indemnification:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 5,
+          "items": [
+            "You agree to indemnify and hold the Company and its affiliates, officers, directors, employees, and agents harmless from any claims, liabilities, damages, losses, costs, or expenses, including reasonable attorneys' fees, arising out of or related to your use of the Website, violation of these Terms, or infringement of any third-party rights."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Modifications to the Terms:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 6,
+          "items": [
+            "The Company reserves the right to modify or update these Terms at any time without prior notice. The updated Terms will be effective upon posting on the Website. Your continued use of the Website after any modifications constitutes your acceptance of the revised Terms."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Governing Law and Jurisdiction:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 7,
+          "items": [
+            "These Terms shall be governed by and construed in accordance with the laws of India, USA. Any disputes arising out of or relating to these Terms or the use of the Website shall be subject to the exclusive jurisdiction of the courts of India, USA."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Severability:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 8,
+          "items": [
+            "If any provision of these Terms is found to be invalid, illegal, or unenforceable, the remaining provisions shall continue in full"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "The published Severability provision ends mid-sentence: the remaining provisions shall continue in full. It is preserved without completing or rewriting it.",
+        "The published Governing Law and Jurisdiction provision uses laws of India, USA and courts of India, USA. The owner should obtain approved wording rather than having the builder infer a jurisdiction.",
+        "Published text discusses account registration and a personal, non-commercial use license; review applicability to the rebuilt business site."
+      ]
+    },
+    {
+      "slug": "cancellation-refund-policy",
+      "title": "Cancellation & Refund Policy",
+      "url": "/policy/cancellation-refund-policy/",
+      "description": "Read the published GoFizo cancellation and refund policy and the stated contact details for questions.",
+      "sourceUrl": "https://www.gofizo.com/policy/cancellation-refund-policy",
+      "sourceFetchedOn": "2026-12-02",
+      "sourceHtmlSha256": "e5ffc946472a6bccca263939620020f30b9691aeaecbc24634e05f6deef0ceec",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Thank you for visiting Gofizo.com. This Cancellation & Refund Policy outlines the terms and conditions regarding cancellations and refunds for our products and services. Please read this policy carefully before making any purchase."
+        },
+        {
+          "type": "heading",
+          "text": "Cancellation Policy:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 1,
+          "items": [
+            "We understand that circumstances may change, and you may need to cancel your order or subscription. However, please note that once an order or subscription is placed on Gofizo.com, it cannot be canceled."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Refund Policy:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 2,
+          "items": [
+            "At Gofizo.com, we do not offer refunds for any products or services, including but not limited to subscriptions, memberships, or purchases. All sales are final, and no money will be refunded."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Non-Refundable Products and Services:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 3,
+          "items": [
+            "We want to emphasize that all products and services offered on Gofizo.com are non-refundable. This includes digital products, software licenses, e-books, online courses, and any other virtual goods or services available on our website."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Customer Satisfaction:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 4,
+          "items": [
+            "We strive to provide high-quality products and services to our customers. If you encounter any issues or have concerns regarding your purchase, please contact our customer support team at [insert contact details]. We will make every effort to resolve the issue and ensure your satisfaction, but please note that this does not guarantee a refund."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Exceptions:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 5,
+          "items": [
+            "In rare circumstances, if we fail to deliver a purchased product or service as described on our website, we may, at our sole discretion, consider providing a refund or an alternative resolution. Such exceptions will be assessed on a case-by-case basis."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Modifications:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 6,
+          "items": [
+            "Gofizo.com reserves the right to modify or update this Cancellation & Refund Policy at any time without prior notice. The updated policy will be effective immediately upon posting on our website. We encourage you to review this policy periodically."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "By using our website and making a purchase, you acknowledge that you have read, understood, and agreed to this Cancellation & Refund Policy."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you have any questions or require further assistance, please contact our customer support team at support@gofizo.com."
+        },
+        {
+          "type": "paragraph",
+          "text": "Note: This policy is intended for informational purposes only and does not constitute legal advice. It is advisable to consult with a legal professional to ensure compliance with applicable laws and regulations."
+        }
+      ],
+      "reviewNotes": [
+        "The published Customer Satisfaction provision contains the literal placeholder [insert contact details]. Preserve it until the owner approves replacement wording.",
+        "Published policy covers subscriptions, memberships, digital products, software licenses, e-books and courses. Owner review needed against actual products/services and agreed project terms.",
+        "The source includes its own informational/legal-advice note. It has been preserved verbatim; no new legal terms or advice have been added."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import LocationSearch from "@components/LocationSearch.astro";
+import { regionsFor } from "@gofizo/locations";
+import { browseState, countryFor } from "../../_directory";
+
+export const prerender = false;
+const country = countryFor(Astro.params.country);
+const region = country ? regionsFor(country.slug).find((entry) => entry.slug === (Astro.params.region ?? "").toLowerCase()) : undefined;
+const basePath = country && region ? `/locations/${country.slug}/${region.slug}/` : "/locations/";
+const valid = Boolean(country && region);
+const state = browseState(Astro.url, basePath, region?.count ?? 0);
+if (!valid) Astro.response.status = 404;
+if (valid && Astro.url.pathname !== basePath) return Astro.redirect(`${basePath}${Astro.url.search}`, 301);
+if (valid && state.normalizePage) return Astro.redirect(state.canonicalPath, 301);
+const breadcrumbs = [{ name: "Locations", url: "/locations/" }, ...(country ? [{ name: country.name, url: `/locations/${country.slug}/` }] : []), ...(region ? [{ name: region.name, url: basePath }] : [])];
+---
+
+<BaseLayout title={valid ? `${region!.name}, ${country!.name} locations | GoFizo` : "Region not found | GoFizo"} description={valid ? `Explore ${region!.count.toLocaleString("en-US")} locations in ${region!.name}, ${country!.name}. Plan a remote website, software or automation project with GoFizo.` : "This region is not in the GoFizo location directory. Find a country and region to continue."} canonicalPath={valid ? state.canonicalPath : Astro.url.pathname} noindex={!valid || Boolean(state.q)} breadcrumbs={breadcrumbs}>
+  {country && region ? <>
+    <section class="page-hero region-hero"><div class="container"><p class="eyebrow">{country.name} · {region.count.toLocaleString("en-US")} locations</p><h1>Build your next chapter<br /><span>in {region.name}.</span></h1><p>Find your city, explore the right services, and prepare a project conversation that works across timezones. GoFizo's location pages support remote collaboration.</p><div class="region-actions"><a class="button button-primary" href="#locations">Browse locations </a><a class="button button-outline" href={`/locations/${country.slug}/`}>All {country.name} regions</a></div></div></section>
+    <section class="section" id="locations"><div class="container"><LocationSearch action={basePath} country={country.slug} region={region.slug} heading={`Cities and towns in ${region.name}`} /></div></section>
+    <section class="section region-help"><div class="container grid-2"><div><p class="eyebrow">A practical way to begin</p><h2>Bring the challenge.<br />We'll discuss the next step.</h2></div><div><p>A new site, an application, a smoother customer journey, or a connected workflow: start with the outcome you need. Your city page includes a timezone planner and a short agenda for an effective discovery conversation.</p><a class="button button-outline" href="/services/">See what we do </a></div></div></section>
+  </> : <section class="page-hero"><div class="container missing-region"><p class="eyebrow">404 · Region not found</p><h1>We couldn't find that region.</h1><p>Choose a region from its country directory to find the correct city links.</p><a class="button button-primary" href={country ? `/locations/${country.slug}/` : "/locations/"}>{country ? `Browse ${country.name}` : "Browse locations"} </a></div></section>}
+</BaseLayout>
+
+<style>
+  .region-hero h1{max-width:60rem;font-size:clamp(2.6rem,5.8vw,5rem);letter-spacing:-.055em;line-height:1.08}.region-hero h1 span{opacity:.6}.region-hero p:not(.eyebrow){max-width:42rem;font-size:1.05rem;line-height:1.8;opacity:.75}.region-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}.region-help{background:rgba(125,137,170,.045)}.region-help h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em;line-height:1.2}.region-help p:not(.eyebrow){font-size:.95rem;line-height:1.9;opacity:.75}.region-help .button{margin-top:1rem}.missing-region{min-height:45vh}.missing-region p:not(.eyebrow){max-width:35rem;line-height:1.8;margin-bottom:2rem}
+</style>

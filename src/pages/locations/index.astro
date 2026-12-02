@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import LocationSearch from "@components/LocationSearch.astro";
+import { COUNTRIES, LOCATION_DATA_SCOPE, LOCATION_DATA_SOURCE } from "@gofizo/locations";
+import { browseState, countryFor } from "./_directory";
+
+export const prerender = false;
+const total = COUNTRIES.reduce((sum, country) => sum + country.count, 0);
+const selectedCountry = countryFor(Astro.url.searchParams.get("country") ?? undefined);
+const state = browseState(Astro.url, "/locations/", selectedCountry?.count ?? total);
+if (selectedCountry && !state.q) {
+  return Astro.redirect(`/locations/${selectedCountry.slug}/${state.page > 1 ? `?page=${state.page}` : ""}`, 301);
+}
+if (state.normalizePage && !Astro.url.searchParams.has("country")) return Astro.redirect(state.canonicalPath, 301);
+const canonicalParameters = new URLSearchParams();
+if (state.q) canonicalParameters.set("q", state.q);
+if (selectedCountry) canonicalParameters.set("country", selectedCountry.slug);
+if (state.page > 1) canonicalParameters.set("page", String(state.page));
+const canonicalPath = `/locations/${canonicalParameters.size ? `?${canonicalParameters}` : ""}`;
+const countryDetails = {
+  usa: { short: "US", detail: "50 states and Washington, DC", line: "From a first website to connected business systems." },
+  uk: { short: "UK", detail: "England, Scotland, Wales & Northern Ireland", line: "Remote collaboration around a practical project plan." },
+  canada: { short: "CA", detail: "10 provinces and 3 territories", line: "Digital projects with clear scope and shared milestones." },
+};
+---
+
+<BaseLayout title="Locations | GoFizo remote development & automation" description="Find your city or region across the United States, United Kingdom and Canada. Explore GoFizo's remote development, design and automation services." canonicalPath={canonicalPath} noindex={Boolean(state.q || Astro.url.searchParams.has("country"))} breadcrumbs={[{ name: "Locations", url: "/locations/" }]}>
+  <section class="page-hero directory-hero"><div class="container">
+    <p class="eyebrow">Different places. Shared ambition.</p>
+    <h1>Good work travels.<br /><span>Let's build from where you are.</span></h1>
+    <p class="hero-copy">Explore remote software, website, and automation support for businesses across the United States, United Kingdom, and Canada.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#find-location">Find your location </a><a class="button button-outline" href="/contact/">Talk about your project </a></div>
+    <div class="directory-facts"><span><strong>3</strong> countries</span><span><strong>68</strong> states, provinces & regions</span><span><strong>{total.toLocaleString("en-US")}</strong> places in the directory</span></div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-heading"><p class="eyebrow">Start with your country</p><h2>A local starting point.<br />A remote way of working.</h2></div>
+    <div class="country-grid">{COUNTRIES.map((country) => <a class="country-card" href={`/locations/${country.slug}/`}>
+      <div class="country-card-top"><span class="country-monogram">{countryDetails[country.slug].short}</span></div>
+      <h3>{country.name}</h3><p class="country-detail">{countryDetails[country.slug].detail}</p><p>{countryDetails[country.slug].line}</p>
+      <div class="country-card-bottom"><strong>{country.count.toLocaleString("en-US")}</strong><span>locations to explore</span></div>
+    </a>)}</div>
+  </div></section>
+
+  <section class="section"><div class="container top-city-callout"><div><p class="eyebrow">Priority markets</p><h2>Explore 40 major cities.</h2><p>Find practical examples of software development, AI automation and digital services for selected U.S., UK and Canadian cities. These are remote service resources, not office locations.</p></div><a class="button button-primary" href="/locations/top-cities/">Explore top cities</a></div></section>
+
+  <section class="section search-section" id="find-location"><div class="container"><LocationSearch action="/locations/" country={selectedCountry?.slug} showCountries heading="Where are you building?" /></div></section>
+
+  <section class="section"><div class="container coverage-note">
+    <div><p class="eyebrow">Clear from the start</p><h2>A service-area directory,<br />built for remote collaboration.</h2><p>Choose your location to compare meeting times, explore services, and prepare a useful project brief. A directory listing does not represent a GoFizo office in that city.</p></div>
+    <details><summary>What locations does this directory include?</summary><p>{LOCATION_DATA_SCOPE}</p><p>Geographic data: <a href={LOCATION_DATA_SOURCE.url}>GeoNames</a>, licensed under <a href={LOCATION_DATA_SOURCE.licenseUrl}>CC BY 4.0</a>. Filtered and reformatted for this directory.</p><p>Some smaller settlements and neighborhood records are excluded. You can still <a href="/contact/">send a project inquiry</a> if your location is not listed.</p></details>
+  </div></section>
+</BaseLayout>
+
+<style>
+  .top-city-callout{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2rem;border-radius:1.1rem;border:1px solid rgba(140,150,180,.25)}.top-city-callout h2{font-size:clamp(1.6rem,3vw,2.4rem)}.top-city-callout p{max-width:42rem;line-height:1.8;opacity:.8}@media(max-width:700px){.top-city-callout{flex-direction:column;align-items:flex-start}}
+  .directory-hero h1{max-width:62rem;font-size:clamp(2.7rem,6vw,5.3rem);line-height:1.06;letter-spacing:-.055em}.directory-hero h1 span{opacity:.6}.hero-copy{max-width:43rem;font-size:1.1rem;line-height:1.8;opacity:.75}.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0}.directory-facts{display:flex;flex-wrap:wrap;gap:2rem;margin-top:3rem;font-size:.8rem;opacity:.75}.directory-facts strong{display:block;font-size:1.4rem;letter-spacing:-.03em;line-height:1.8}.country-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.country-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;padding:1.7rem;border:1px solid rgba(140,150,180,.25);border-radius:1.1rem;transition:transform .2s,border-color .2s}.country-card:hover{transform:translateY(-4px);border-color:#8260ea}.country-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.3rem;font-size:1.4rem}.country-monogram{display:grid;place-items:center;letter-spacing:-.04em;font-size:1.5rem;font-weight:750;width:3.8rem;height:3.8rem;border:1px solid rgba(140,150,180,.25);border-radius:50%;background:rgba(125,100,225,.06)}.country-card h3{font-size:1.45rem;letter-spacing:-.04em;margin:0 0 .5rem}.country-card p{font-size:.9rem;line-height:1.7;opacity:.7}.country-detail{min-height:2.8rem;font-size:.75rem!important}.country-card-bottom{display:flex;align-items:baseline;gap:.6rem;margin-top:auto;padding-top:1.3rem;border-top:1px solid rgba(140,150,180,.2)}.country-card-bottom strong{font-size:1.35rem}.country-card-bottom span{font-size:.75rem;opacity:.65}.search-section{background:rgba(125,137,170,.035)}.coverage-note{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.coverage-note h2{font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.2;letter-spacing:-.04em}.coverage-note p{line-height:1.8;font-size:.9rem;opacity:.75}.coverage-note details{align-self:start;padding:1.4rem;border:1px solid rgba(140,150,180,.25);border-radius:.9rem}.coverage-note summary{cursor:pointer;font-weight:600;line-height:1.6}.coverage-note a{text-underline-offset:.2em}@media(max-width:800px){.country-grid{grid-template-columns:1fr}.country-detail{min-height:0}.country-card-top{margin-bottom:1rem}.coverage-note{grid-template-columns:1fr;gap:1.5rem}.directory-facts{gap:1.4rem}}
+</style>

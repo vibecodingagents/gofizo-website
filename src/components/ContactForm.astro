@@ -1,0 +1,91 @@
+---
+import { serviceOptions } from '@gofizo/services';
+interface Props { service?: string; cityId?: number; cityLabel?: string; liveConfigured?: boolean; turnstileSiteKey?: string }
+const { service = '', cityId, cityLabel = '', liveConfigured = false, turnstileSiteKey = '' } = Astro.props;
+---
+<form id="project-form" data-live={String(liveConfigured)} data-city-label={cityLabel} novalidate>
+  <div class="form-grid">
+    <div class="form-field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Your full name" aria-describedby="error-name"/><span class="form-error" id="error-name"></span></div>
+    <div class="form-field"><label for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com" aria-describedby="error-email"/><span class="form-error" id="error-email"></span></div>
+    <div class="form-field"><label for="company">Company <span class="optional">optional</span></label><input id="company" name="company" autocomplete="organization" maxlength="160" placeholder="Your company" aria-describedby="error-company"/><span class="form-error" id="error-company"></span></div>
+    <div class="form-field"><label for="service">What can we help with? <span aria-hidden="true">*</span></label><select id="service" name="service" required aria-describedby="error-service"><option value="">Choose a service</option>{serviceOptions.map(option => <option value={option.value} selected={option.value === service}>{option.label}</option>)}</select><span class="form-error" id="error-service"></span></div>
+    {cityId && <input type="hidden" name="cityId" value={cityId} />}
+    {cityLabel && <p class="form-location">Project location: <strong>{cityLabel}</strong></p>}
+    <div class="form-field full-width"><label for="message">Tell us about your project <span aria-hidden="true">*</span></label><textarea id="message" name="message" required minlength="20" maxlength="5000" rows="5" placeholder="What would you like to build or improve? Share your goals, current challenges and any timing you have in mind." aria-describedby="message-help error-message"></textarea><small id="message-help">A short overview is enough to start. Please leave passwords and sensitive documents out of your message.</small><span class="form-error" id="error-message"></span></div>
+    <div class="honey-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
+    {liveConfigured && <div class="full-width"><div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="contact" data-theme="light"></div><span class="form-error" id="error-turnstileToken"></span></div>}
+    <div class="full-width"><p class="form-privacy">We'll use your details to respond to this inquiry. <a href="/policy/privacy-policy/">Privacy policy</a></p><button id="inquiry-submit" class="button button-primary" type="submit" disabled>{liveConfigured ? 'Send inquiry' : 'Prepare email'}</button><p class="delivery-note">{liveConfigured ? 'Your inquiry will be sent to support@gofizo.com.' : 'Prepare your message, then send it from your email app to support@gofizo.com.'}</p></div>
+  </div>
+  <p id="form-status" class="form-status" role="status" tabindex="-1" hidden></p>
+  <section id="email-draft" class="email-draft" hidden aria-labelledby="draft-title"><h3 id="draft-title">Your email is ready to send.</h3><p id="draft-help">Open your email app to review and send the message. Preparing a draft does not send an inquiry.</p><label class="sr-only" for="draft-text">Prepared inquiry message</label><textarea id="draft-text" readonly rows="8"></textarea><div class="button-row"><a id="draft-link" href="mailto:support@gofizo.com" class="button button-primary">Open email app</a><button class="button button-outline" id="copy-draft" type="button">Copy message</button></div><p id="copy-status" role="status"></p></section>
+  <noscript><p class="callout">Please email <a href="mailto:support@gofizo.com">support@gofizo.com</a> with your project details. This form needs JavaScript to prepare or submit your message.</p></noscript>
+</form>
+{liveConfigured && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-form');
+  if (form) {
+    const submit = document.querySelector<HTMLButtonElement>('#inquiry-submit')!;
+    const status = document.querySelector<HTMLElement>('#form-status')!;
+    const draft = document.querySelector<HTMLElement>('#email-draft')!;
+    const draftText = document.querySelector<HTMLTextAreaElement>('#draft-text')!;
+    const draftLink = document.querySelector<HTMLAnchorElement>('#draft-link')!;
+    let lastPayload: Record<string, unknown> = {};
+    let submitting = false;
+    submit.disabled = false;
+    const track = (event: string, data: Record<string, unknown>) => document.dispatchEvent(new CustomEvent('gofizo:track', { detail: { event, ...data } }));
+    const report = (message: string, tone = 'info') => { status.textContent = message; status.dataset.tone = tone; status.hidden = false; status.focus(); };
+    const payload = () => { const f = new FormData(form); const city = String(f.get('cityId') || ''); return { name: String(f.get('name') || '').trim(), email: String(f.get('email') || '').trim(), company: String(f.get('company') || '').trim(), service: String(f.get('service') || ''), message: String(f.get('message') || '').trim(), website: String(f.get('website') || ''), ...(city ? { cityId: Number(city) } : {}), turnstileToken: String(f.get('cf-turnstile-response') || '') }; };
+    function prepareEmail(data: ReturnType<typeof payload>) {
+      const select = form!.querySelector<HTMLSelectElement>('#service')!;
+      const label = select.options[select.selectedIndex]?.text || data.service;
+      const subject = `Project inquiry: ${label}`;
+      const body = [`Hello GoFizo,`, '', `Name: ${data.name}`, `Email: ${data.email}`, ...(data.company ? [`Company: ${data.company}`] : []), `Service: ${label}`, ...(form!.dataset.cityLabel ? [`Location: ${form!.dataset.cityLabel}`] : []), '', data.message].join('\n');
+      draftText.value = body;
+      const url = `mailto:support@gofizo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      draftLink.href = url.length <= 1900 ? url : `mailto:support@gofizo.com?subject=${encodeURIComponent(subject)}`;
+      document.querySelector('#draft-help')!.textContent = url.length <= 1900 ? 'Open your email app to review and send the message. Preparing a draft does not send an inquiry.' : 'Your message is long. Copy it below, open your email app, paste the message and send it to support@gofizo.com.';
+      draft.hidden = false;
+      lastPayload = { service: data.service, ...(data.cityId ? { city_id: data.cityId } : {}), lead_method: 'email_app' };
+      track('inquiry_prepared', lastPayload);
+      draft.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submitting) return;
+      form.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+      form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+      status.hidden = true;
+      if (!form.reportValidity()) return;
+      const data = payload();
+      if (data.message.length < 20) { report('Please add a little more detail about your project (at least 20 characters).', 'error'); return; }
+      if (form.dataset.live !== 'true') { prepareEmail(data); report('Your draft is ready. Send it from your email app to complete the inquiry.'); return; }
+      if (!data.turnstileToken) { report('Please complete the verification before sending your inquiry.', 'error'); return; }
+      submitting = true; submit.disabled = true; submit.textContent = 'Sending inquiry…';
+      try {
+        const response = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const result = await response.json() as { ok?: boolean; message?: string; errors?: Record<string, string> };
+        if (response.ok && result.ok === true) {
+          report('Your inquiry has been submitted. Thank you for sharing your project.', 'success');
+          track('generate_lead', { service: data.service, ...(data.cityId ? { city_id: data.cityId } : {}), lead_method: 'contact_form' });
+          draft.hidden = true; form.reset();
+        } else {
+          if (result.errors) for (const [name, message] of Object.entries(result.errors)) { const field = form.querySelector(`[name="${CSS.escape(name)}"]`); const error = document.getElementById(`error-${name}`); if (field) field.setAttribute('aria-invalid','true'); if(error) error.textContent = String(message); }
+          report(result.message || 'We could not confirm your inquiry. Please use the email alternative.', 'error');
+          if ([502,503].includes(response.status)) prepareEmail(data);
+        }
+      } catch { report('The connection was interrupted. Your message is still here. You can send it by email instead.', 'error'); prepareEmail(data); }
+      finally {
+        submitting = false; submit.disabled = false; submit.textContent = 'Send inquiry';
+        (window as typeof window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+    document.querySelector('#copy-draft')?.addEventListener('click', async () => {
+      const copyStatus = document.querySelector('#copy-status')!;
+      try { await navigator.clipboard.writeText(draftText.value); copyStatus.textContent = 'Message copied. Paste it into your email and send it to support@gofizo.com.'; track('inquiry_prepared', { ...lastPayload, lead_method: 'copy_message' }); }
+      catch { draftText.select(); copyStatus.textContent = 'Select and copy the message above, then paste it into your email app.'; }
+    });
+  }
+</script>
+<style>
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:23px}.full-width,.form-location{grid-column:1/-1}.optional{font-weight:400;color:var(--muted);font-size:.75rem;margin-left:4px}.form-location{font-size:.85rem;color:var(--muted);margin:0;padding:12px 15px;background:var(--canvas);border-radius:7px}.form-privacy{font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:20px}.form-privacy a{text-decoration:underline;text-underline-offset:3px}.delivery-note{font-size:.75rem;color:var(--muted);margin:13px 0 0}.honey-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.form-status{margin-top:24px}.email-draft{margin-top:28px;padding:25px;background:#f4f7ff;border:1px solid #dce6fb;border-radius:12px}.email-draft h3{font-size:1.2rem}.email-draft p{font-size:.84rem;color:var(--text)}.email-draft textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:15px;font-size:.83rem;resize:vertical}.email-draft .button-row{margin-top:15px}.email-draft #copy-status{margin:15px 0 0;font-size:.78rem}@media(max-width:650px){.form-grid{grid-template-columns:1fr;gap:18px}.email-draft{padding:20px}}
+</style>

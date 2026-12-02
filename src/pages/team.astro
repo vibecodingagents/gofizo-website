@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+export const prerender = true;
+const roles = [
+  { title: 'Strategy & project direction', body: 'Clarify goals, priorities, scope and the decisions needed to move the work forward.', detail: 'Business requirements · Delivery planning' },
+  { title: 'Experience & design', body: 'Translate user needs into clear journeys, interfaces and content structures.', detail: 'Customer journeys · UX and UI' },
+  { title: 'Engineering & integration', body: 'Connect the approved experience to applications, information and working business systems.', detail: 'Development · APIs · Platform work' },
+  { title: 'AI & automation', body: 'Define useful tasks, tool connections, evaluation and human review for automated workflows.', detail: 'Workflow design · AI applications' },
+  { title: 'Marketing & search', body: 'Connect the offer, website and channels to a focused audience and useful next actions.', detail: 'Campaigns · Content · SEO' },
+  { title: 'Data & operational review', body: 'Agree meaningful measures and make responsibilities after delivery clear.', detail: 'Analytics · Documentation · Handover' },
+];
+---
+<BaseLayout title="How We Work Together | GoFizo Team" description="Explore the project roles and working approach behind GoFizo's design, development, AI automation and marketing services." canonicalPath="/team/" breadcrumbs={[{name:'Home',url:'/'},{name:'Team',url:'/team/'}]}>
+  <section class="page-hero"><div class="container team-hero"><p class="eyebrow">Working together</p><h1>Clear ownership.<br /><span>Shared direction.</span></h1><p>A useful project connects business context with the people responsible for design, implementation and delivery. The team structure should follow the work.</p><a class="button button-primary" href="/contact/">Talk about your project </a></div></section>
+  <section class="section"><div class="container"><div class="team-heading"><p class="eyebrow">Project responsibilities</p><div><h2>The right roles for the scope.</h2><p>These are the responsibilities a project may need. Named contributors, ownership and communication arrangements are confirmed in the agreed project plan.</p></div></div><div class="grid-3">{roles.map((role,index)=><article class="card role-card"><span class="role-number">{String(index+1).padStart(2,'0')}</span><h3>{role.title}</h3><p>{role.body}</p><span class="role-detail">{role.detail}</span></article>)}</div></div></section>
+  <section class="section working-section"><div class="container working-grid"><div><p class="eyebrow">A practical working rhythm</p><h2>Know who owns<br />the next step.</h2><p>Before delivery starts, agree how the teams will share information, review work and make decisions.</p></div><ol><li><h3>A shared brief</h3><p>Document the goal, existing systems, constraints and what the first useful outcome should include.</p></li><li><h3>Defined review points</h3><p>Identify the people who can give feedback and approve the decisions that affect the scope.</p></li><li><h3>A clear handover</h3><p>Agree documentation, access, ongoing responsibilities and support requirements before launch.</p></li></ol></div></section>
+  <section class="section"><div class="container team-contact"><div><p class="eyebrow">Let’s begin</p><h2>Bring the question.<br />We can discuss the team and scope.</h2><p>Based in Bengaluru, India, with remote project discussions for the USA, UK and Canada.</p></div><a class="button button-primary" href="/contact/">Start a conversation </a></div></section>
+</BaseLayout>
+<style>
+  .page-hero{background:#0d1b33;color:#fff;padding-block:3.5rem 4.5rem}.page-hero .eyebrow{color:#98bbf7}.page-hero .button-outline{border-color:#8193b3;color:#fff}.page-hero .button-outline:hover{background:#ffffff0b}
+  .team-hero h1{font-size:clamp(2.8rem,5.8vw,5.8rem);line-height:1.04;letter-spacing:-.055em;margin:1rem 0 1.5rem}.team-hero h1 span{color:#75aaff}
+  .team-hero>p:not(.eyebrow){max-width:720px;color:#c0cee4;line-height:1.85;font-size:1.12rem}.team-hero .button{margin-top:1.2rem}
+  .team-heading{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-bottom:3rem}.team-heading h2,.working-grid h2,.team-contact h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.15;letter-spacing:-.04em}
+  .team-heading p:not(.eyebrow){color:#52627b;line-height:1.8;max-width:750px}.role-card{padding:1.8rem;display:flex;flex-direction:column}
+  .role-number{font-family:ui-monospace,monospace;font-size:.8rem;color:#2668df}.role-card h3{font-size:1.25rem;line-height:1.35;margin:1.8rem 0 .8rem}
+  .role-card p{line-height:1.8;color:#52627b;margin:0 0 1.5rem}.role-detail{font-size:.75rem;color:#657791;border-top:1px solid #dce5f1;padding-top:1.1rem;margin-top:auto;line-height:1.6}
+  .working-section{background:#f4f7fc}.working-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem}.working-grid>div>p:not(.eyebrow){color:#52627b;line-height:1.8;max-width:500px}
+  .working-grid ol{padding-left:1.4rem;margin:0}.working-grid li{padding:1rem 0 1.3rem 1rem;border-top:1px solid #d4dfed}.working-grid li::marker{color:#2668df}.working-grid h3{font-size:1.2rem;line-height:1.4;margin:0 0 .7rem}
+  .working-grid li p{color:#52627b;line-height:1.8;margin:0}.team-contact{display:flex;align-items:center;justify-content:space-between;gap:3rem}.team-contact>div{max-width:760px}.team-contact p:not(.eyebrow){color:#52627b;line-height:1.8}
+  .team-contact .button{flex-shrink:0}@media(max-width:800px){.team-heading,.working-grid{grid-template-columns:1fr;gap:1.5rem}.team-contact{flex-direction:column;align-items:flex-start;gap:1.5rem}}
+</style>

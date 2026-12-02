@@ -1,0 +1,131 @@
+---
+interface Props { cityName: string; timezone: string; cityId: number; }
+const { cityName, timezone, cityId } = Astro.props;
+const id = `meeting-${cityId}`;
+---
+
+<section class="meeting-planner card" data-meeting-planner data-city-name={cityName} data-city-timezone={timezone} aria-labelledby={`${id}-title`}>
+  <div class="planner-intro"><p class="eyebrow">A useful starting point</p><h2 id={`${id}-title`}>Find a time that translates.</h2><p>Compare a proposed meeting in {cityName} with your own timezone. Date changes and daylight saving are included.</p></div>
+  <form data-planner-form>
+    <div class="planner-inputs"><label for={`${id}-zone`}>Enter the time in<select id={`${id}-zone`} data-reference-zone><option value="visitor">Your browser timezone</option><option value="city">{cityName} · {timezone}</option></select></label>
+      <label for={`${id}-time`}>Proposed date and time<input id={`${id}-time`} data-meeting-input type="datetime-local" min="1970-01-01T00:00" max="2100-12-31T23:59" step="60" required aria-describedby={`${id}-reference`} /></label>
+      <button class="button button-primary" type="submit">Compare times </button>
+    </div>
+    <p class="planner-reference" id={`${id}-reference`} data-reference-label>Choose a date and time, then compare.</p>
+    <div class="ambiguous-choice" data-ambiguity hidden><label for={`${id}-occurrence`}>This local time happens twice when the clocks go back. Which occurrence do you mean?<select id={`${id}-occurrence`} data-occurrence><option value="">Choose an occurrence</option></select></label></div>
+  </form>
+  <p class="planner-status" data-planner-status role="status" aria-live="polite"></p>
+  <div class="planner-results" data-planner-results hidden>
+    <div><span>{cityName}</span><strong data-city-result></strong><small>{timezone}</small></div>
+    <div><span>Your timezone</span><strong data-visitor-result></strong><small data-visitor-zone></small></div>
+    <p class="utc-reference">Same moment: <time data-utc-result></time></p>
+  </div>
+  <p class="planner-note">This tool converts times; it does not reserve a meeting or promise team availability. Include your preferred time in your project inquiry.</p>
+  <noscript><p>The interactive converter requires JavaScript. The location timezone is <strong>{timezone}</strong>; include this timezone and your preferred date when you contact us.</p></noscript>
+</section>
+
+<script>
+  function initializeMeetingPlanners() {
+    document.querySelectorAll<HTMLElement>("[data-meeting-planner]").forEach((planner) => {
+      if (planner.dataset.ready) return;
+      planner.dataset.ready = "true";
+      const form = planner.querySelector<HTMLFormElement>("[data-planner-form]")!;
+      const input = planner.querySelector<HTMLInputElement>("[data-meeting-input]")!;
+      const reference = planner.querySelector<HTMLSelectElement>("[data-reference-zone]")!;
+      const referenceLabel = planner.querySelector<HTMLElement>("[data-reference-label]")!;
+      const status = planner.querySelector<HTMLElement>("[data-planner-status]")!;
+      const results = planner.querySelector<HTMLElement>("[data-planner-results]")!;
+      const ambiguity = planner.querySelector<HTMLElement>("[data-ambiguity]")!;
+      const occurrence = planner.querySelector<HTMLSelectElement>("[data-occurrence]")!;
+      const cityZone = planner.dataset.cityTimezone!;
+      const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const visitorOption = reference.querySelector<HTMLOptionElement>('option[value="visitor"]')!;
+      visitorOption.textContent = `Your timezone · ${visitorZone}`;
+      const formatters = new Map<string, Intl.DateTimeFormat>();
+      type Civil = { year: number; month: number; day: number; hour: number; minute: number; second: number };
+
+      function civilAt(timestamp: number, zone: string): Civil {
+        let formatter = formatters.get(zone);
+        if (!formatter) {
+          formatter = new Intl.DateTimeFormat("en-GB-u-ca-iso8601-nu-latn", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+          formatters.set(zone, formatter);
+        }
+        const parts = Object.fromEntries(formatter.formatToParts(new Date(timestamp)).filter((part) => part.type !== "literal").map((part) => [part.type, Number(part.value)]));
+        return { year: parts.year, month: parts.month, day: parts.day, hour: parts.hour, minute: parts.minute, second: parts.second };
+      }
+      function civilStamp(value: Civil): number { return Date.UTC(value.year, value.month - 1, value.day, value.hour, value.minute, value.second); }
+      function selectedZone(): string { return reference.value === "city" ? cityZone : visitorZone; }
+      function describe(timestamp: number, zone: string): string {
+        return new Intl.DateTimeFormat(undefined, { timeZone: zone, weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(timestamp));
+      }
+      function resetResults() {
+        results.hidden = true;
+        ambiguity.hidden = true;
+        occurrence.replaceChildren(new Option("Choose an occurrence", ""));
+        status.textContent = "";
+        referenceLabel.textContent = `The time you enter is in ${selectedZone()}.`;
+      }
+      function show(timestamp: number) {
+        planner.querySelector<HTMLElement>("[data-city-result]")!.textContent = describe(timestamp, cityZone);
+        planner.querySelector<HTMLElement>("[data-visitor-result]")!.textContent = describe(timestamp, visitorZone);
+        planner.querySelector<HTMLElement>("[data-visitor-zone]")!.textContent = visitorZone;
+        const utc = planner.querySelector<HTMLTimeElement>("[data-utc-result]")!;
+        utc.dateTime = new Date(timestamp).toISOString();
+        utc.textContent = `${utc.dateTime.slice(0, 16).replace("T", " ")} UTC`;
+        results.hidden = false;
+        status.textContent = "Both times below refer to the same moment.";
+      }
+      function calculate(event: SubmitEvent) {
+        event.preventDefault();
+        resetResults();
+        const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(input.value);
+        if (!match) { status.textContent = "Enter a complete date and time."; return; }
+        const requested: Civil = { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]), hour: Number(match[4]), minute: Number(match[5]), second: 0 };
+        const nominal = civilStamp(requested);
+        if (requested.year < 1970 || requested.year > 2100 || Object.keys(requested).some((key) => requested[key as keyof Civil] !== civilAt(nominal, "UTC")[key as keyof Civil])) {
+          status.textContent = "Enter a valid calendar date between 1970 and 2100."; return;
+        }
+        try {
+          const zone = selectedZone();
+          // Discover actual timezone offsets around this date; never assume a fixed DST offset.
+          const offsets = new Set<number>();
+          for (let hours = -36; hours <= 36; hours += 6) {
+            const sample = nominal + hours * 3600000;
+            offsets.add(civilStamp(civilAt(sample, zone)) - sample);
+          }
+          const candidates = [...new Set([...offsets].map((offset) => nominal - offset))].filter((candidate) => civilStamp(civilAt(candidate, zone)) === nominal).sort((a, b) => a - b);
+          if (!candidates.length) {
+            status.textContent = "That local time does not occur in the selected timezone, usually because the clocks move forward. Choose another time.";
+            return;
+          }
+          if (candidates.length > 1) {
+            ambiguity.hidden = false;
+            candidates.forEach((candidate, index) => occurrence.add(new Option(`${index === 0 ? "Earlier" : "Later"} occurrence · ${describe(candidate, zone)} · ${new Date(candidate).toISOString().slice(11, 16)} UTC`, String(candidate))));
+            status.textContent = "This local time is ambiguous. Choose the earlier or later occurrence to finish the comparison.";
+            occurrence.focus();
+            return;
+          }
+          show(candidates[0]);
+        } catch {
+          status.textContent = "Your browser could not confirm this timezone. Include the date, time, and timezone in your inquiry so we can confirm them with you.";
+        }
+      }
+      try {
+        civilAt(Date.now(), cityZone);
+        const tomorrow = civilAt(Date.now() + 86400000, visitorZone);
+        input.value = `${tomorrow.year}-${String(tomorrow.month).padStart(2, "0")}-${String(tomorrow.day).padStart(2, "0")}T09:00`;
+        resetResults();
+      } catch { status.textContent = "Timezone conversion is unavailable in this browser. Please include your timezone in your inquiry."; }
+      form.addEventListener("submit", calculate);
+      reference.addEventListener("change", resetResults);
+      input.addEventListener("input", resetResults);
+      occurrence.addEventListener("change", () => { if (occurrence.value) show(Number(occurrence.value)); else results.hidden = true; });
+    });
+  }
+  initializeMeetingPlanners();
+  document.addEventListener("astro:page-load", initializeMeetingPlanners);
+</script>
+
+<style>
+  .meeting-planner{padding:clamp(1.5rem,4vw,3rem);background:linear-gradient(135deg,rgba(116,85,237,.09),rgba(48,167,155,.05));border:1px solid rgba(125,116,180,.25);border-radius:1.4rem}.planner-intro{max-width:40rem}.planner-intro h2{font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.045em;line-height:1.15;margin:.5rem 0 1rem}.planner-intro>p:last-child{line-height:1.7;opacity:.72}.planner-inputs{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end;margin-top:1.7rem}.planner-inputs label,.ambiguous-choice label{display:grid;gap:.55rem;font-size:.8rem;font-weight:600}.planner-inputs select,.planner-inputs input,.ambiguous-choice select{width:100%;box-sizing:border-box;min-height:3.1rem;padding:.8rem;border:1px solid rgba(140,150,180,.35);border-radius:.6rem;background:var(--surface,#fff);color:var(--ink,#17223b);font:inherit}.planner-inputs :is(input,select):focus,.ambiguous-choice select:focus{outline:3px solid rgba(93,70,220,.25);outline-offset:2px}.planner-reference,.planner-note{font-size:.76rem;line-height:1.7;opacity:.65}.planner-note{margin-top:1.5rem;max-width:50rem}.planner-status{font-size:.88rem;line-height:1.6}.planner-status:empty{display:none}.planner-results{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.3rem}.planner-results[hidden],.ambiguous-choice[hidden]{display:none}.planner-results>div{padding:1.2rem;border:1px solid rgba(140,150,180,.25);border-radius:.8rem;background:rgba(255,255,255,.28)}.planner-results span,.planner-results strong,.planner-results small{display:block}.planner-results span{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem;opacity:.65}.planner-results strong{font-size:1.1rem;line-height:1.55}.planner-results small{margin-top:.4rem;opacity:.6}.utc-reference{grid-column:1/-1;margin:0;font-size:.78rem;opacity:.7}.ambiguous-choice{padding:1rem;margin-top:1rem;border:1px solid rgba(191,127,32,.4);border-radius:.7rem;background:rgba(242,194,95,.1)}@media(max-width:850px){.planner-inputs{grid-template-columns:1fr 1fr}.planner-inputs .button{grid-column:1/-1}}@media(max-width:550px){.planner-inputs,.planner-results{grid-template-columns:1fr}}
+</style>

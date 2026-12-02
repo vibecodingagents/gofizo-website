@@ -1,0 +1,481 @@
+{
+  "updated_at": "2026-12-02",
+  "method": "Suggested commercial keyword clusters based on primary service-page terminology and the requested offering. No search-volume, keyword-difficulty, or ranking data has been supplied; these are not measured top-volume keywords.",
+  "services": [
+    {
+      "slug": "ai-automation",
+      "name": "AI & workflow automation",
+      "primary_keyword": "AI automation services",
+      "secondary_keywords": [
+        "AI automation agency",
+        "AI workflow automation",
+        "business process automation",
+        "n8n automation services",
+        "Zapier automation services",
+        "CRM automation services",
+        "AI integration services",
+        "document processing automation",
+        "lead management automation",
+        "AI agent development",
+        "workflow automation consulting",
+        "human-in-the-loop automation"
+      ],
+      "intent": "Commercial: compare a provider, understand suitable workflows, and request a scoped implementation.",
+      "meta_title": "AI Automation & Workflow Integration Services | GoFizo",
+      "meta_description": "Connect inquiries, documents, CRM records and routine tasks with GoFizo's AI automation services. Explore workflow design, integrations and human review.",
+      "h1": "AI automation services for connected business workflows",
+      "intro": "Give repetitive work a clearer path through your business. GoFizo's AI automation services connect customer inquiries, documents, business tools and team approvals. Start with a focused workflow, define what should happen at each step, and use AI where interpreting information adds value. Your team stays involved where a decision needs human judgment.",
+      "scope_blocks": [
+        {
+          "title": "Map the work before automating it",
+          "body": "A useful automation starts with the process: where information arrives, who needs it, what decisions follow, and how exceptions are handled. Workflow automation consulting helps turn a broad idea into an implementation scope your team can review.",
+          "items": [
+            "Workflow and data-source review",
+            "Rules, approval points and exception handling",
+            "Agreed measures for processing time and quality"
+          ]
+        },
+        {
+          "title": "Connect your tools and customer information",
+          "body": "CRM automation and AI integration can move information between forms, shared inboxes, calendars and business applications. n8n or Zapier may suit some workflows; others need a custom integration. The choice follows your systems, access requirements and expected usage.",
+          "items": [
+            "Lead management and CRM updates",
+            "Document processing and structured intake",
+            "API, n8n and Zapier workflow integrations"
+          ]
+        },
+        {
+          "title": "Test, monitor and improve the workflow",
+          "body": "Test realistic requests and edge cases before rollout. A working process needs an owner, visible failures and a route for human review. Ongoing scope can include monitoring, changes to connected systems and improvements informed by actual usage.",
+          "items": [
+            "Representative test cases and user review",
+            "Error notifications and human handoff",
+            "Maintenance and agreed workflow improvements"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which business tasks are suitable for AI workflow automation?",
+          "answer": "Start with repeatable tasks that have clear inputs and outcomes, such as inquiry routing, document intake, CRM updates and internal draft preparation. AI can help interpret unstructured text; fixed rules are often sufficient for straightforward steps. Suitability depends on the quality of the information and the consequences of errors."
+        },
+        {
+          "question": "Do we need to replace our existing software?",
+          "answer": "An initial review checks whether your current tools provide suitable APIs, integrations or export options. The project can then connect the systems that support the workflow. Any replacement or migration should be a separate, explicit decision."
+        },
+        {
+          "question": "How are AI automation services scoped and priced?",
+          "answer": "Scope depends on the number of systems, workflow complexity, data quality, expected usage and support needs. A proposal should separate implementation, third-party software or AI usage, and ongoing maintenance so you can assess the full operating cost."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/ai-automation",
+        "https://launchpadlab.com/services/ai-automation-services/"
+      ],
+      "source_status": "verified_published_service_page",
+      "existing_service_urls": [
+        "https://www.gofizo.com/services/ai-automation"
+      ],
+      "proposed_route": "/services/ai-automation/",
+      "route_note": "Preserve the existing /services/ai-automation URL."
+    },
+    {
+      "slug": "ai-receptionist",
+      "name": "AI receptionists & voice agents",
+      "primary_keyword": "AI receptionist services",
+      "secondary_keywords": [
+        "AI answering service",
+        "AI phone agent",
+        "AI call answering",
+        "AI appointment booking",
+        "after-hours answering service",
+        "AI virtual receptionist",
+        "voice AI integration",
+        "AI lead qualification",
+        "call routing automation",
+        "CRM call integration",
+        "inbound AI voice agent"
+      ],
+      "intent": "Commercial: assess an inbound voice solution, its integrations and limits, and arrange a project discussion.",
+      "meta_title": "AI Receptionist & Voice Agent Services | GoFizo",
+      "meta_description": "Explore AI receptionist services for incoming calls, inquiry capture, appointment requests and human handoff, connected to your team's business tools.",
+      "h1": "AI receptionist services built around your call flow",
+      "intro": "Make incoming calls easier to handle with a voice workflow shaped around your business. GoFizo can help scope an AI receptionist that answers approved questions, captures caller requirements, assists with suitable bookings and routes exceptions to your team. The starting point is your call volume, available systems and the actions you want the agent to take.",
+      "scope_blocks": [
+        {
+          "title": "Define what callers need",
+          "body": "Plan greetings, frequently asked questions, service-area checks and the information your team needs from each request. The AI phone agent should use approved business information and have clear boundaries when a question needs a person.",
+          "items": [
+            "Incoming-call and after-hours scenarios",
+            "Approved answers and caller intake",
+            "Transfer, message-taking and escalation rules"
+          ]
+        },
+        {
+          "title": "Connect calls to the next step",
+          "body": "AI appointment booking is useful when it reflects actual availability and business rules. Voice AI integration can connect the call to a calendar, CRM record or staff notification, subject to the capabilities of the chosen systems.",
+          "items": [
+            "Calendar and appointment-rule review",
+            "CRM call integration and lead records",
+            "Location-aware routing where required"
+          ]
+        },
+        {
+          "title": "Review quality before and after launch",
+          "body": "Test names, interruptions, unclear requests and failed integrations. Agree how call information is stored, who can review it, and how the caller reaches a person. Ongoing review should assess completed tasks and useful inquiries, alongside call quality.",
+          "items": [
+            "Scenario testing and business approval",
+            "Human handoff and failure handling",
+            "Usage reporting and quality review"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can an AI receptionist book appointments?",
+          "answer": "It can assist with eligible bookings when the selected calendar or booking system provides a suitable integration. The implementation needs rules for appointment types, duration, availability and exceptions. Where a confirmed booking is not possible, the agent can collect an appointment request for staff review."
+        },
+        {
+          "question": "Can we keep our existing phone number?",
+          "answer": "The available options depend on your carrier and voice platform. A project review can assess forwarding, routing or supported number arrangements before implementation. The final setup should preserve a clear way to reach your team."
+        },
+        {
+          "question": "Is this service for incoming calls or outbound sales calls?",
+          "answer": "This page focuses on incoming call handling and appointment workflows. Outbound calling is a separate scope that needs its own purpose, consent arrangements, operating rules and review of applicable requirements before launch."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/ai-automation/ai-voice-agents",
+        "https://www.retellai.com/use-cases/receptionists"
+      ],
+      "source_status": "verified_voice_service_with_proposed_receptionist_landing_page",
+      "existing_service_urls": [
+        "https://www.gofizo.com/services/ai-automation/ai-voice-agents"
+      ],
+      "proposed_route": "/services/ai-receptionist/",
+      "route_note": "AI receptionist is a focused landing-page proposal within the verified AI Voice Agents offering. Preserve the existing voice-agent URL or define a deliberate redirect/canonical plan; do not silently replace it."
+    },
+    {
+      "slug": "software-development",
+      "name": "Software & application development",
+      "primary_keyword": "custom software development services",
+      "secondary_keywords": [
+        "custom software development company",
+        "custom web application development",
+        "business software development",
+        "SaaS application development",
+        "customer portal development",
+        "internal tool development",
+        "API integration services",
+        "software modernization",
+        "MVP development services",
+        "AI software development",
+        "software maintenance services"
+      ],
+      "intent": "Commercial: evaluate development scope, delivery approach and a suitable technical partner.",
+      "meta_title": "Custom Software Development Services | GoFizo",
+      "meta_description": "Plan and build business applications with GoFizo. Explore customer portals, internal tools, API integrations, software modernization and ongoing support.",
+      "h1": "Custom software development for the way your business works",
+      "intro": "Build software around a defined business need. GoFizo's custom software development services can support customer portals, internal tools and connected web applications. We begin with the people using the system, the work it needs to support and the systems it must connect to, then turn those requirements into a practical delivery scope.",
+      "scope_blocks": [
+        {
+          "title": "Shape the right application",
+          "body": "Clarify the users, main journeys and essential features before implementation. An MVP development scope can focus on the smallest useful release, while a modernization project begins with the existing application's constraints and priorities.",
+          "items": [
+            "Requirements and user-journey mapping",
+            "Prototype and feature prioritization",
+            "MVP or modernization planning"
+          ]
+        },
+        {
+          "title": "Build the experience and integrations",
+          "body": "Custom web application development combines user interfaces, application logic and data connections. The project can include customer accounts, operational dashboards, API integration services or AI-assisted features where they fit the requirements.",
+          "items": [
+            "Customer portals and internal tools",
+            "Business-system and API integrations",
+            "Defined roles, permissions and data flows"
+          ]
+        },
+        {
+          "title": "Prepare for use and ongoing change",
+          "body": "A production release needs testing, deployment planning and a support arrangement. Agree the acceptance criteria, ownership of systems and responsibilities after launch. Software maintenance can then cover updates, fixes and a prioritized improvement backlog.",
+          "items": [
+            "Functional testing and user acceptance",
+            "Deployment and handover documentation",
+            "Maintenance and release planning"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the difference between a website and a custom web application?",
+          "answer": "A website primarily presents information and helps visitors take a next step. A custom application supports business tasks through features such as accounts, permissions, transactions, dashboards and integrations. The distinction helps define the required design, engineering and support scope."
+        },
+        {
+          "question": "Can you add features to an existing application?",
+          "answer": "An existing system should first be reviewed for access, architecture, dependencies and the proposed change. That review helps determine whether an extension, integration or larger modernization is appropriate."
+        },
+        {
+          "question": "How do we decide the budget and timeline?",
+          "answer": "The scope should identify essential features, integrations, source-data requirements, acceptance criteria and responsibilities. A staged plan can separate discovery, an initial release and later improvements. Pricing and dates are agreed against that plan rather than a generic application estimate."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/digital-consulting",
+        "https://www.gofizo.com/services/enterprise-applications",
+        "https://www.gofizo.com/services/platform-engineering-it-modernization",
+        "https://thoughtbot.com/"
+      ],
+      "source_status": "verified_capability_with_proposed_dedicated_landing_page",
+      "existing_service_urls": [
+        "https://www.gofizo.com/services/platform-engineering-it-modernization",
+        "https://www.gofizo.com/services/enterprise-applications",
+        "https://www.gofizo.com/services/digital-consulting"
+      ],
+      "proposed_route": "/services/software-development/",
+      "route_note": "A new dedicated software-development route is proposed. Preserve both existing engineering and enterprise service pages and give this page a distinct scope."
+    },
+    {
+      "slug": "web-design-development",
+      "name": "Web design & development",
+      "primary_keyword": "web design and development services",
+      "secondary_keywords": [
+        "website design agency",
+        "custom web development",
+        "responsive web design",
+        "website redesign services",
+        "B2B website design",
+        "business website development",
+        "ecommerce website development",
+        "website UX design",
+        "SEO-friendly web design",
+        "landing page design",
+        "website CRM integration"
+      ],
+      "intent": "Commercial: compare website design and development services and request a project proposal.",
+      "meta_title": "Web Design & Development Services | GoFizo",
+      "meta_description": "Create a clear, useful business website with GoFizo. Explore website strategy, responsive design, development, CRM integrations and launch support.",
+      "h1": "Web design and development that gives your business a clear presence",
+      "intro": "Your website should help visitors understand what you offer and take a useful next step. GoFizo brings website strategy, content structure, responsive web design and development into one project. Whether you need a new business website or a focused redesign, the work starts with your audience, your offer and the inquiries you want to receive.",
+      "scope_blocks": [
+        {
+          "title": "Make the content easy to navigate",
+          "body": "Plan the pages and information around the questions buyers ask. B2B website design may need product information, service detail and structured inquiry forms; ecommerce projects need a considered product and purchase journey.",
+          "items": [
+            "Website structure and content planning",
+            "Service and product-page organization",
+            "Clear inquiry and conversion paths"
+          ]
+        },
+        {
+          "title": "Design and develop for real use",
+          "body": "Responsive web design should support different screen sizes and readable content. Development turns the approved design into working pages, with appropriate navigation, forms and content-management capabilities for the team maintaining the site.",
+          "items": [
+            "Visual direction and website UX design",
+            "Responsive layouts and accessible interactions",
+            "Business websites, landing pages and agreed ecommerce scope"
+          ]
+        },
+        {
+          "title": "Connect the website to your business",
+          "body": "Useful website CRM integration can route inquiries to the right place and preserve the details your team needs. SEO-friendly foundations, analytics setup and launch checks give the site a practical starting point for ongoing marketing.",
+          "items": [
+            "Forms, booking and CRM connections",
+            "Page titles, internal links and technical SEO foundations",
+            "Launch checks, handover and maintenance options"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you redesign our current website?",
+          "answer": "A redesign can focus on structure, content, visual design or the underlying platform. The initial review should identify useful existing content, important URLs and integrations so the proposal addresses the actual problems without overlooking what already works."
+        },
+        {
+          "question": "Does website development include SEO?",
+          "answer": "The agreed build can include technical and on-page foundations such as crawlable pages, descriptive titles, useful headings and internal links. Ongoing keyword research, content production and SEO management should be specified separately so responsibilities are clear."
+        },
+        {
+          "question": "Can the site connect to our CRM or booking system?",
+          "answer": "Where your chosen tools support suitable integration, forms and booking actions can connect to the business workflow. The scope should identify required fields, routing rules, error handling and any third-party subscription costs before implementation."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/digital-consulting",
+        "https://www.gofizo.com/services/customer-experience-design",
+        "https://www.gofizo.com/services/platform-engineering-it-modernization",
+        "https://www.gofizo.com/home",
+        "https://www.digitalsilk.com/web-design/"
+      ],
+      "source_status": "verified_capability_with_proposed_dedicated_landing_page",
+      "existing_service_urls": [
+        "https://www.gofizo.com/services/platform-engineering-it-modernization",
+        "https://www.gofizo.com/services/customer-experience-design",
+        "https://www.gofizo.com/services/digital-consulting"
+      ],
+      "proposed_route": "/services/web-design-development/",
+      "route_note": "A new dedicated website-services route is proposed. Preserve existing service routes."
+    },
+    {
+      "slug": "digital-marketing",
+      "name": "Digital marketing",
+      "primary_keyword": "digital marketing services",
+      "secondary_keywords": [
+        "digital marketing agency",
+        "B2B digital marketing",
+        "PPC management services",
+        "paid search management",
+        "social media marketing services",
+        "content marketing services",
+        "email marketing automation",
+        "marketing analytics services",
+        "lead generation marketing",
+        "conversion rate optimization",
+        "digital marketing strategy"
+      ],
+      "intent": "Commercial: identify a relevant marketing scope, evaluate approach and request a campaign discussion.",
+      "meta_title": "Digital Marketing Services for Your Business | GoFizo",
+      "meta_description": "Connect strategy, content, campaigns and measurement with GoFizo's digital marketing services. Explore paid search, social, email and website improvements.",
+      "h1": "Digital marketing services built around your audience and offer",
+      "intro": "Bring your message, channels and customer journey into focus. GoFizo's digital marketing services combine strategy, content, campaign execution and measurement. A useful plan starts with who you want to reach, what you offer them and what should happen after they visit your website or make an inquiry.",
+      "scope_blocks": [
+        {
+          "title": "Choose a focused marketing direction",
+          "body": "Define the audience, buying questions and role of each channel. A digital marketing strategy should connect the campaign to a clear offer and landing experience, with a budget and measurement plan appropriate to the business.",
+          "items": [
+            "Audience and offer review",
+            "Channel and content priorities",
+            "Campaign objectives and measurement planning"
+          ]
+        },
+        {
+          "title": "Create and manage useful campaigns",
+          "body": "A scoped program can include paid search management, social media marketing, content production or email marketing automation. AI can assist with research and production, while the message, claims and final creative remain subject to review.",
+          "items": [
+            "Paid search and social campaign scope",
+            "Content and advertising creative",
+            "Approved email and follow-up workflows"
+          ]
+        },
+        {
+          "title": "Connect performance to the customer journey",
+          "body": "Marketing analytics should explain what visitors do and where the journey loses clarity. Review inquiries, suitable conversions and available sales data alongside campaign metrics, then prioritize improvements to targeting, content or landing pages.",
+          "items": [
+            "Conversion tracking and reporting",
+            "Landing-page and inquiry-flow review",
+            "Agreed testing and campaign improvements"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which digital marketing channels should we start with?",
+          "answer": "The choice depends on your audience, existing demand, sales process, available content and budget. A focused initial scope is easier to evaluate than launching every channel at once. The strategy should explain why each selected channel belongs in the plan."
+        },
+        {
+          "question": "Is advertising spend included in the agency fee?",
+          "answer": "The proposal should separate the service fee from media spend, software subscriptions and any additional production costs. This makes it easier to understand the investment and decide how to allocate the budget."
+        },
+        {
+          "question": "How will marketing performance be measured?",
+          "answer": "Agree the goals and tracking before a campaign begins. Useful measures can include qualified inquiries, completed forms, booked conversations and available sales outcomes, alongside traffic and advertising metrics. Results depend on the offer, market, budget and execution; they cannot be guaranteed."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/digital-consulting",
+        "https://www.gofizo.com/services/ai-automation/ai-marketing-automation",
+        "https://www.gofizo.com/home",
+        "https://www.webfx.com/digital-marketing/services/"
+      ],
+      "source_status": "verified_capability_with_proposed_dedicated_landing_page",
+      "existing_service_urls": [
+        "https://www.gofizo.com/home",
+        "https://www.gofizo.com/services/ai-automation/ai-marketing-automation",
+        "https://www.gofizo.com/services/digital-consulting"
+      ],
+      "proposed_route": "/services/digital-marketing/",
+      "route_note": "The homepage and current Digital Consulting page support digital marketing, SEO, paid advertising and related strategy. This dedicated broad marketing route is proposed. Preserve the existing AI Marketing Automation route as a distinct narrower offer."
+    },
+    {
+      "slug": "seo",
+      "name": "SEO & search visibility",
+      "primary_keyword": "SEO services",
+      "secondary_keywords": [
+        "search engine optimization services",
+        "technical SEO services",
+        "on-page SEO services",
+        "SEO audit services",
+        "B2B SEO",
+        "local SEO services",
+        "ecommerce SEO",
+        "content optimization services",
+        "AI search optimization",
+        "answer engine optimization",
+        "generative engine optimization",
+        "SEO strategy"
+      ],
+      "intent": "Commercial: evaluate an SEO provider, understand deliverables and request an audit or ongoing plan.",
+      "meta_title": "SEO Services & Search Visibility Strategy | GoFizo",
+      "meta_description": "Help customers discover useful pages with GoFizo's SEO services. Explore technical audits, on-page SEO, content planning and search performance measurement.",
+      "h1": "SEO services that make your expertise easier to discover",
+      "intro": "Help the right audience find clear, useful information about your business. GoFizo's SEO services connect technical foundations, on-page improvements and content planning. We organize the work around relevant search intent and the pages that deserve to answer it, with measurement that considers useful inquiries as well as visibility.",
+      "scope_blocks": [
+        {
+          "title": "Understand the site and search opportunity",
+          "body": "An SEO audit reviews the site's structure, important pages and available search data. Keyword research then maps relevant topics to the right destinations, helping avoid competing pages that answer the same question without adding value.",
+          "items": [
+            "Technical and content audit scope",
+            "Search-intent and keyword mapping",
+            "Prioritized page and site improvements"
+          ]
+        },
+        {
+          "title": "Improve the pages buyers need",
+          "body": "On-page SEO services can improve titles, headings, content clarity and internal linking. Depending on the business, the plan may include B2B service pages, ecommerce categories or accurate local business information. Each page should help a visitor make a decision.",
+          "items": [
+            "Service, product and category-page improvements",
+            "Useful content and descriptive internal links",
+            "Location information that reflects real operations"
+          ]
+        },
+        {
+          "title": "Measure visibility and keep content useful",
+          "body": "Review search performance, indexing and the actions visitors take. AI search optimization can be considered within that broader content and technical program. The work should improve discoverability and usefulness without promising a particular search ranking or AI citation.",
+          "items": [
+            "Search Console and analytics review",
+            "Content updates and opportunity reporting",
+            "AI-search visibility considered alongside established SEO"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you guarantee first-page rankings?",
+          "answer": "No provider controls search rankings. A useful SEO engagement commits to defined research, implementation, content and reporting work. Performance is influenced by competition, site history, technical conditions and search-system changes."
+        },
+        {
+          "question": "Should every city have its own SEO landing page?",
+          "answer": "A location page should have a genuine purpose and useful information specific to that market. Creating the same page repeatedly with only a different city name adds little value. Start with clear service pages and country or regional hubs, then develop distinct location content where it helps prospective customers."
+        },
+        {
+          "question": "How does AI search optimization relate to SEO?",
+          "answer": "Clear, accessible and useful content remains the starting point. For Google's AI Overviews and AI Mode, Google says established SEO best practices remain relevant and no additional special optimizations are required. An ongoing plan can assess how your information appears while avoiding guarantees about citations or inclusion."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/digital-consulting",
+        "https://www.gofizo.com/home",
+        "https://www.webfx.com/seo/services/",
+        "https://developers.google.com/search/docs/appearance/ai-features",
+        "https://developers.google.com/search/docs/essentials/spam-policies"
+      ],
+      "source_status": "verified_capability_with_proposed_dedicated_landing_page",
+      "existing_service_urls": [
+        "https://www.gofizo.com/home",
+        "https://www.gofizo.com/services/digital-consulting"
+      ],
+      "proposed_route": "/services/seo/",
+      "route_note": "SEO is explicitly supported by the current Digital Consulting page. The dedicated /services/seo/ route is a proposed addition, not an existing source route. Preserve the consulting page and give this page a distinct implementation scope."
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "updated_at": "2026-12-02",
+  "inventory_method": "Current HTML navigation from https://www.gofizo.com/services/ai-automation and direct official service-page reads. The main published navigation contains seven service categories and eight AI subservices. The service descriptions below are concise original rewrites; no customer results, credentials or guarantees were added.",
+  "services": [
+    {
+      "slug": "digital-consulting",
+      "name": "Digital consulting",
+      "primary_keyword": "digital consulting services",
+      "secondary_keywords": [
+        "digital transformation consulting",
+        "technology consulting services",
+        "digital strategy consulting",
+        "business process consulting",
+        "IT strategy consulting",
+        "technology assessment",
+        "digital roadmap",
+        "AI strategy consulting"
+      ],
+      "intent": "Commercial: define a digital initiative and assess the appropriate strategy and implementation scope.",
+      "meta_title": "Digital Consulting & Technology Strategy | GoFizo",
+      "meta_description": "Turn a digital challenge into a practical plan. Discuss business priorities, technology requirements and a focused implementation roadmap with GoFizo.",
+      "h1": "Digital consulting that gives your next step a clear direction",
+      "intro": "Bring your business goals and technology questions into one conversation. Digital consulting helps define the problem, understand the current environment and prioritize a practical way forward.",
+      "scope_blocks": [
+        {
+          "title": "Understand the starting point",
+          "body": "Review the goals, customer needs, systems and processes behind the proposed project.",
+          "items": [
+            "Business objectives",
+            "Current technology",
+            "Process requirements"
+          ]
+        },
+        {
+          "title": "Set priorities",
+          "body": "Compare possible improvements and agree which work belongs in the initial scope.",
+          "items": [
+            "Opportunity assessment",
+            "Dependencies and constraints",
+            "Project priorities"
+          ]
+        },
+        {
+          "title": "Plan the implementation",
+          "body": "Create a roadmap with clear responsibilities, deliverables and review points.",
+          "items": [
+            "Implementation scope",
+            "Milestones and responsibilities",
+            "Measures of progress"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can consulting start before we choose a platform?",
+          "answer": "Yes. Begin with the requirements and existing constraints, then assess appropriate platform options."
+        },
+        {
+          "question": "What should we bring to the first discussion?",
+          "answer": "Share the business problem, relevant systems, current process and any budget or timing constraints."
+        },
+        {
+          "question": "Does consulting include implementation?",
+          "answer": "The proposal should distinguish advisory work from design, engineering or ongoing delivery."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/digital-consulting",
+        "https://www.gofizo.com/home"
+      ],
+      "source_note": "Verified against the current live HTML on 2026-12-02: the page covers websites and web applications, AI/business automation, marketing technology, SaaS and MVP strategy, digital marketing including SEO and paid advertising, and CRM/sales automation. Older search-indexed extracts had limited content and should not override the current page.",
+      "source_status": "verified_published_service_page",
+      "existing_url": "https://www.gofizo.com/services/digital-consulting",
+      "route_note": "Preserve the existing source route; trailing slash normalization may be handled consistently by the implementation."
+    },
+    {
+      "slug": "customer-experience-design",
+      "name": "Customer experience design",
+      "primary_keyword": "customer experience design services",
+      "secondary_keywords": [
+        "CX design services",
+        "customer journey mapping",
+        "UX UI design services",
+        "customer research",
+        "omnichannel customer experience",
+        "conversion experience optimization",
+        "CRM personalization",
+        "customer retention strategy"
+      ],
+      "intent": "Commercial: improve customer journeys, digital interfaces and connected communication.",
+      "meta_title": "Customer Experience & UX Design Services | GoFizo",
+      "meta_description": "Improve the journey from first visit to ongoing support. Explore customer research, journey mapping, UX design and connected customer experiences with GoFizo.",
+      "h1": "Customer experience design for clearer, more useful interactions",
+      "intro": "Understand what customers need at each stage of their relationship with your business. GoFizo connects research, journey mapping, digital design and automation around those needs.",
+      "scope_blocks": [
+        {
+          "title": "Understand the customer journey",
+          "body": "Review expectations, feedback and interactions across sales, digital channels and support.",
+          "items": [
+            "Customer research",
+            "Journey mapping",
+            "Friction-point review"
+          ]
+        },
+        {
+          "title": "Design the experience",
+          "body": "Shape interfaces and communication that help customers find information and complete their tasks.",
+          "items": [
+            "UX and UI design",
+            "Onboarding and forms",
+            "Omnichannel consistency"
+          ]
+        },
+        {
+          "title": "Connect and improve",
+          "body": "Use appropriate CRM connections and analytics to review the experience as it develops.",
+          "items": [
+            "Personalization scope",
+            "Customer engagement",
+            "Experience measurement"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does customer experience design cover more than the website?",
+          "answer": "Yes. The scope can include onboarding, communication, sales interactions and support alongside digital interfaces."
+        },
+        {
+          "question": "Can we improve one part of the journey?",
+          "answer": "A focused project can examine a specific process, such as inquiry forms or customer onboarding."
+        },
+        {
+          "question": "How do you decide what to improve?",
+          "answer": "Use customer feedback, observed friction and available behavioral data to prioritize the work."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/customer-experience-design"
+      ],
+      "source_status": "verified_published_service_page",
+      "existing_url": "https://www.gofizo.com/services/customer-experience-design",
+      "route_note": "Preserve the existing source route; trailing slash normalization may be handled consistently by the implementation."
+    },
+    {
+      "slug": "platform-engineering-it-modernization",
+      "name": "Platform engineering & IT modernization",
+      "primary_keyword": "platform engineering services",
+      "secondary_keywords": [
+        "IT modernization services",
+        "application modernization",
+        "cloud migration services",
+        "DevOps consulting",
+        "CI CD implementation",
+        "API system integration",
+        "legacy modernization",
+        "technology infrastructure assessment"
+      ],
+      "intent": "Commercial: assess existing applications and infrastructure and plan an engineering or modernization project.",
+      "meta_title": "Platform Engineering & IT Modernization | GoFizo",
+      "meta_description": "Plan the next stage of your technology platform with GoFizo. Explore application modernization, cloud strategy, DevOps and business-system integration.",
+      "h1": "Platform engineering for the next stage of your business",
+      "intro": "Review the technology supporting your operations and plan its next stage. GoFizo's platform engineering and IT modernization services connect application architecture, cloud, integration and delivery workflows.",
+      "scope_blocks": [
+        {
+          "title": "Assess the existing environment",
+          "body": "Identify application constraints, dependencies and priorities before making changes.",
+          "items": [
+            "Technology assessment",
+            "Legacy-system review",
+            "Modernization roadmap"
+          ]
+        },
+        {
+          "title": "Modernize and connect",
+          "body": "Scope application updates, cloud changes and integrations around the requirements of the business.",
+          "items": [
+            "Application modernization",
+            "Cloud strategy and migration",
+            "API and system integration"
+          ]
+        },
+        {
+          "title": "Improve software delivery",
+          "body": "Develop the testing, deployment and monitoring processes needed to operate the platform.",
+          "items": [
+            "DevOps and CI/CD",
+            "Monitoring and backups",
+            "Performance and reliability review"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does modernization require a full rebuild?",
+          "answer": "An assessment can identify whether targeted improvements, integrations or a larger replacement are appropriate."
+        },
+        {
+          "question": "Can cloud migration be phased?",
+          "answer": "The migration plan should consider system dependencies, continuity requirements and acceptable change windows."
+        },
+        {
+          "question": "How is modernization scope agreed?",
+          "answer": "Document the current constraints, desired behavior, dependencies, acceptance criteria and support responsibilities."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/platform-engineering-it-modernization"
+      ],
+      "source_status": "verified_published_service_page",
+      "existing_url": "https://www.gofizo.com/services/platform-engineering-it-modernization",
+      "route_note": "Preserve the existing source route; trailing slash normalization may be handled consistently by the implementation."
+    },
+    {
+      "slug": "data-science-and-analytics",
+      "name": "Data science & analytics",
+      "primary_keyword": "data analytics services",
+      "secondary_keywords": [
+        "data science consulting",
+        "business intelligence services",
+        "dashboard development",
+        "data visualization services",
+        "predictive analytics",
+        "marketing analytics",
+        "customer analytics",
+        "automated reporting",
+        "data integration services"
+      ],
+      "intent": "Commercial: connect data sources and define reporting, analytics or predictive-modeling work.",
+      "meta_title": "Data Science, Analytics & Business Intelligence | GoFizo",
+      "meta_description": "Make business information easier to use with GoFizo's data analytics services. Explore dashboards, business intelligence, data integration and reporting.",
+      "h1": "Data science and analytics for better-informed decisions",
+      "intro": "Bring the information your business generates into a clearer view. GoFizo connects data integration, analysis, dashboards and reporting around the questions your team needs to answer.",
+      "scope_blocks": [
+        {
+          "title": "Connect the information",
+          "body": "Identify relevant sources and the definitions that make the resulting analysis meaningful.",
+          "items": [
+            "Data-source review",
+            "Data integration",
+            "Metric definitions"
+          ]
+        },
+        {
+          "title": "Explain what is happening",
+          "body": "Organize sales, customer, marketing or operational data into useful reports and dashboards.",
+          "items": [
+            "Business intelligence",
+            "Data visualization",
+            "Customer and marketing analytics"
+          ]
+        },
+        {
+          "title": "Build on a reliable foundation",
+          "body": "Consider automated reporting and predictive analysis where the data and use case support them.",
+          "items": [
+            "Automated reporting",
+            "Predictive analytics scope",
+            "Model and report review"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can we combine information from several systems?",
+          "answer": "The project can review available APIs, exports and access arrangements to plan suitable data connections."
+        },
+        {
+          "question": "Do we need predictive analytics?",
+          "answer": "Start with the business question. Clear reporting may be enough; forecasting requires suitable historical data and evaluation."
+        },
+        {
+          "question": "What makes a dashboard useful?",
+          "answer": "Agreed definitions, relevant measures, readable presentation and a clear decision it helps the team make."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/data-science-and-analytics"
+      ],
+      "source_status": "verified_published_service_page",
+      "existing_url": "https://www.gofizo.com/services/data-science-and-analytics",
+      "route_note": "Preserve the existing source route; trailing slash normalization may be handled consistently by the implementation."
+    },
+    {
+      "slug": "enterprise-applications",
+      "name": "Enterprise applications & SAP",
+      "primary_keyword": "enterprise application development services",
+      "secondary_keywords": [
+        "custom enterprise software",
+        "enterprise SaaS development",
+        "ERP integration services",
+        "CRM integration services",
+        "enterprise portal development",
+        "SAP consulting services",
+        "business application modernization",
+        "enterprise application support",
+        "workflow automation"
+      ],
+      "intent": "Commercial: assess an enterprise application, ERP/SAP integration or modernization requirement.",
+      "meta_title": "Enterprise Applications, ERP & SAP Services | GoFizo",
+      "meta_description": "Connect business processes with enterprise applications. Discuss custom software, CRM and ERP integrations, SAP requirements and application support with GoFizo.",
+      "h1": "Enterprise applications that connect people, processes and systems",
+      "intro": "Plan business applications around the workflows they need to support. GoFizo's enterprise services cover custom applications, portals, system integration and modernization. SAP requirements can be discussed within the agreed enterprise scope.",
+      "scope_blocks": [
+        {
+          "title": "Build business applications",
+          "body": "Define the users, processes and information the application needs to serve.",
+          "items": [
+            "Custom enterprise software",
+            "SaaS applications",
+            "Employee and customer portals"
+          ]
+        },
+        {
+          "title": "Connect enterprise systems",
+          "body": "Review data flows and integration requirements across operational software.",
+          "items": [
+            "CRM and ERP integration",
+            "API connections",
+            "SAP requirements assessment"
+          ]
+        },
+        {
+          "title": "Modernize and support",
+          "body": "Plan updates and ongoing responsibilities around the application's importance to daily work.",
+          "items": [
+            "Legacy modernization",
+            "Workflow automation",
+            "Application maintenance"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can an enterprise application connect to our CRM or ERP?",
+          "answer": "The scope should assess available interfaces, data ownership and the business rules governing each integration."
+        },
+        {
+          "question": "Do you offer SAP services?",
+          "answer": "SAP is part of GoFizo's published service scope. Discuss the product, version and specific requirement so an appropriate scope can be confirmed."
+        },
+        {
+          "question": "Can we start with one department?",
+          "answer": "A bounded initial application or integration can provide a practical starting point before wider rollout."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/enterprise-applications",
+        "https://www.gofizo.com/home"
+      ],
+      "source_note": "Enterprise Applications has a dedicated published page. SAP is explicitly mentioned on the homepage; no separate SAP page, partnership status, certification or module specialization was found. Do not invent those details.",
+      "source_status": "verified_published_service_page",
+      "existing_url": "https://www.gofizo.com/services/enterprise-applications",
+      "route_note": "Preserve the existing source route; trailing slash normalization may be handled consistently by the implementation."
+    },
+    {
+      "slug": "cybersecurity",
+      "name": "Cybersecurity",
+      "primary_keyword": "cybersecurity services",
+      "secondary_keywords": [
+        "AI security services",
+        "AI agent security",
+        "identity and access management",
+        "application security services",
+        "API security",
+        "data protection",
+        "security monitoring",
+        "AI governance",
+        "role-based access controls"
+      ],
+      "intent": "Commercial: discuss security controls and governance for applications, integrations and AI workflows.",
+      "meta_title": "Cybersecurity & AI Governance Services | GoFizo",
+      "meta_description": "Discuss security for business applications and AI workflows with GoFizo, including access controls, data protection, API security and activity monitoring.",
+      "h1": "Cybersecurity for connected applications and AI workflows",
+      "intro": "Keep permissions, data access and accountability part of the technology conversation. GoFizo's cybersecurity offering covers applications, integrations and AI workflows, with controls shaped around the agreed business environment.",
+      "scope_blocks": [
+        {
+          "title": "Control access",
+          "body": "Define which people and systems can access information and perform actions.",
+          "items": [
+            "Identity and access management",
+            "Role-based authorization",
+            "Agent and tool permissions"
+          ]
+        },
+        {
+          "title": "Protect connected systems",
+          "body": "Review data handling and the connections between applications, APIs and business tools.",
+          "items": [
+            "Application security",
+            "API and integration security",
+            "Data-protection requirements"
+          ]
+        },
+        {
+          "title": "Maintain accountability",
+          "body": "Make important actions visible and define review points for sensitive workflows.",
+          "items": [
+            "Activity monitoring",
+            "Audit-trail requirements",
+            "Human approval and AI governance"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How does AI agent security differ from ordinary access control?",
+          "answer": "The scope also considers the tools an agent can use, actions it can initiate and situations that require human approval."
+        },
+        {
+          "question": "Can security be included in a development project?",
+          "answer": "Security requirements can be defined alongside architecture, integrations, testing and operating responsibilities."
+        },
+        {
+          "question": "How is cybersecurity scope agreed?",
+          "answer": "Start with the applications, data flows, access requirements and business impact. Agree the relevant controls, monitoring arrangements and operating responsibilities before implementation."
+        }
+      ],
+      "source_urls": [
+        "https://www.gofizo.com/services/cybersecurity"
+      ],
+      "source_status": "verified_published_service_page",
+      "existing_url": "https://www.gofizo.com/services/cybersecurity",
+      "route_note": "Preserve the existing source route; trailing slash normalization may be handled consistently by the implementation.",
+      "source_note": "AI governance is explicitly source-supported: the page includes AI and agent security, controlled agent permissions, human approval, audit trails, data-access boundaries, policy-based execution and Governance & Accountability. Preserve Cybersecurity as the main navigation label; AI governance is part of the scope, not a claimed certification."
+    }
+  ],
+  "ai_subservices": [
+    {
+      "slug": "ai-agents-agentic-ai",
+      "name": "AI agents & agentic AI",
+      "primary_keyword": "AI agent development services",
+      "brief": "Scope agents that use approved information and business tools to support multi-step work, with defined permissions and human review.",
+      "scope": [
+        "Sales and support agents",
+        "Research and CRM agents",
+        "Multi-agent workflow requirements"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-agents-agentic-ai",
+      "parent_slug": "ai-automation",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-business-automation",
+      "name": "AI business automation",
+      "primary_keyword": "AI business automation services",
+      "brief": "Connect repeatable business tasks such as intake, onboarding, data entry, scheduling and reporting.",
+      "scope": [
+        "Business-process review",
+        "Operational task automation",
+        "Approvals and exception handling"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-business-automation",
+      "parent_slug": "ai-automation",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-voice-agents",
+      "name": "AI voice agents",
+      "primary_keyword": "AI voice agent services",
+      "brief": "Design voice workflows for customer questions, inquiry capture, suitable appointment actions and transfer to your team.",
+      "scope": [
+        "Inbound voice workflows",
+        "Booking and CRM integration",
+        "Human transfer and quality review"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-voice-agents",
+      "parent_slug": "ai-automation",
+      "related_core_slug": "ai-receptionist",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-chatbots-conversational-ai",
+      "name": "AI chatbots & conversational AI",
+      "primary_keyword": "AI chatbot development services",
+      "brief": "Build conversational experiences grounded in approved information, connected to relevant workflows and a clear human handoff.",
+      "scope": [
+        "Website and messaging chat",
+        "Questions and lead qualification",
+        "CRM connections and escalation"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-chatbots-conversational-ai",
+      "parent_slug": "ai-automation",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-sales-automation",
+      "name": "AI sales automation",
+      "primary_keyword": "AI sales automation services",
+      "brief": "Connect lead capture, qualification, CRM records, approved follow-up and appointment workflows.",
+      "scope": [
+        "Lead intake and qualification",
+        "Sales pipeline updates",
+        "Follow-up and appointment workflows"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-sales-automation",
+      "parent_slug": "ai-automation",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-marketing-automation",
+      "name": "AI marketing automation",
+      "primary_keyword": "AI marketing automation services",
+      "brief": "Support marketing teams with connected content, segmentation, campaign, email and reporting workflows.",
+      "scope": [
+        "Content and campaign workflows",
+        "Segmentation and approved email journeys",
+        "Marketing reporting"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-marketing-automation",
+      "parent_slug": "ai-automation",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-workflow-automation",
+      "name": "AI workflow automation",
+      "primary_keyword": "AI workflow automation services",
+      "brief": "Map a repeatable process and connect its tools, data, decisions and review points in one managed workflow.",
+      "scope": [
+        "Workflow mapping",
+        "API and business-tool connections",
+        "Monitoring and human review"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-workflow-automation",
+      "parent_slug": "ai-automation",
+      "related_core_slug": "ai-automation",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    },
+    {
+      "slug": "ai-application-development",
+      "name": "AI application development",
+      "primary_keyword": "AI application development services",
+      "brief": "Scope custom AI applications around business information and useful tasks, from knowledge assistants to document tools.",
+      "scope": [
+        "AI-powered web applications",
+        "Knowledge and document tools",
+        "Custom dashboards and copilots"
+      ],
+      "source_url": "https://www.gofizo.com/services/ai-automation/ai-application-development",
+      "parent_slug": "ai-automation",
+      "related_core_slug": "software-development",
+      "source_status": "verified_live_navigation_link_and_parent_page_scope"
+    }
+  ],
+  "preservation_notes": [
+    "Keep all seven original main service categories visible in navigation or a service directory, including the AI & Automation category already represented in keyword-map.json.",
+    "Preserve the eight published AI subservice names in the AI service section or as useful dedicated pages. A similarly worded new page should not compete with an existing page without a clear content distinction.",
+    "If canonical routes change at the real gofizo.com migration, create a redirect map for the original service paths rather than silently losing them.",
+    "The live AI & Automation page explicitly confirms voice agents, chatbots, sales automation and custom AI applications. They no longer need to be treated as unconfirmed new offerings, although any on-page demonstration should remain labeled as an example.",
+    "No separate SAP navigation page was discovered. Retain SAP under Enterprise Applications and discuss exact requirements; do not invent SAP partnership or module certifications.",
+    "The indexed Team page still contains old placeholder names and instructions. Do not reproduce placeholder staff profiles or infer team size from it."
+  ]
+}

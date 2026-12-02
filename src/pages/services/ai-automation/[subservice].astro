@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { services, aiServices, projectSteps, type Service } from '@gofizo/services';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return aiServices.map((service) => ({
+    params: { subservice: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const isAiDetail = true;
+const related = (isAiDetail ? aiServices : services).filter((item) => item.slug !== service.slug && item.group === service.group).slice(0, 3);
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  ...(isAiDetail ? [{ name: 'AI & automation', url: '/services/ai-automation/' }] : []),
+  { name: service.name, url: service.url },
+];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  description: service.intro,
+  url: 'https://www.gofizo.com' + service.url,
+  provider: { '@id': 'https://www.gofizo.com/#organization' },
+}];
+---
+<BaseLayout title={service.metaTitle} description={service.metaDescription} canonicalPath={service.url} breadcrumbs={breadcrumbs} schema={schema}>
+  <section class="page-hero detail-hero">
+    <div class="container">
+      <a class="back-link" href={isAiDetail ? '/services/ai-automation/' : '/services/'}><span aria-hidden="true">←</span> {isAiDetail ? 'AI & automation' : 'Explore our services'}</a>
+      <div class="detail-intro">
+        <div>
+          <p class="eyebrow">{isAiDetail ? 'AI & automation' : service.group} / {service.name}</p>
+          <h1>{service.h1}</h1>
+          <p class="intro-copy">{service.intro}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href={'/contact/?service=' + service.slug}>Discuss your project </a>
+            <a class="button button-outline" href="#scope">Explore the scope </a>
+          </div>
+        </div>
+        <aside class="scope-preview" aria-label="Service scope overview">
+          <p class="eyebrow">From the first question<br />to the next useful step</p>
+          <ol>{service.scopeBlocks.map((block) => <li>{block.title}</li>)}</ol>
+          <span class="scope-preview-foot">A scope shaped around your business.</span>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scope">
+    <div class="container">
+      <div class="section-heading detail-section-heading"><p class="eyebrow">What we can work on</p><h2>A practical scope.<br />Clear responsibilities.</h2></div>
+      <div class="scope-stack">
+        {service.scopeBlocks.map((block, index) => (
+          <article class="scope-row">
+            <span class="scope-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{block.title}</h3><p>{block.body}</p></div>
+            <ul>{block.items.map((item) => <li>{item}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {service.slug === 'ai-automation' && (
+    <section class="section ai-detail-section">
+      <div class="container">
+        <div class="section-heading detail-section-heading"><p class="eyebrow">A closer look</p><h2>Choose the task.<br />Explore the possibilities.</h2></div>
+        <div class="grid-2">
+          {aiServices.map((item) => <article class="card ai-service-card"><h3><a href={item.url}>{item.name}</a></h3><p>{item.summary}</p></article>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-heading detail-section-heading"><p class="eyebrow">How a project takes shape</p><h2>One clear step at a time.</h2><p>Agree the work before it starts, review it as it develops, and define what happens after delivery.</p></div>
+      <div class="process-grid">
+        {projectSteps.map((step) => <article><span>{step.number}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-layout">
+      <div class="faq-heading"><p class="eyebrow">Before we begin</p><h2>Questions worth asking.</h2><p>Have a question about your systems or the way your team works?</p><a href={'/contact/?service=' + service.slug}>Talk through your requirements </a></div>
+      <div class="faq-list">
+        {service.faqs.map((faq) => <details><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}
+        {service.slug === 'seo' && <p class="source-note">Further reading: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google's guidance on AI features and your website</a>.</p>}
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section related-section">
+      <div class="container">
+        <div class="related-heading"><div><p class="eyebrow">Connected expertise</p><h2>What might come next?</h2></div><a href="/services/">View all services </a></div>
+        <div class="grid-3">
+          {related.map((item) => <article class="card related-card"><h3><a href={item.url}>{item.name}</a></h3><p>{item.summary}</p><a class="related-link" href={item.url} aria-label={'Explore ' + item.name}>Explore service </a></article>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container detail-cta">
+      <div><p class="eyebrow">Your next step</p><h2>Let’s start with the work you need to improve.</h2><p>Share your goal, current tools and any constraints. We can use that context to discuss an appropriate scope.</p><p class="delivery-note">Based in Bengaluru, India. Remote project discussions for businesses in the USA, UK and Canada.</p></div>
+      <div class="cta-actions"><a class="button button-primary" href={'/contact/?service=' + service.slug}>Discuss your project </a><a href="mailto:support@gofizo.com">support@gofizo.com</a></div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .page-hero{background:#0d1b33;color:#fff;padding-block:3.5rem 4.5rem}.page-hero .eyebrow{color:#98bbf7}.page-hero .button-outline{border-color:#8193b3;color:#fff}.page-hero .button-outline:hover{background:#ffffff0b}
+  .back-link{display:inline-flex;gap:.8rem;align-items:center;font-size:.85rem;text-decoration:none;color:#b6c9e7;margin-bottom:3rem}
+  .back-link:hover{color:#fff}.detail-intro{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.7fr);gap:4rem;align-items:center}
+  .detail-hero h1{font-size:clamp(2.45rem,4.65vw,4.7rem);line-height:1.08;letter-spacing:-.05em;max-width:960px;margin:1rem 0 1.7rem}
+  .intro-copy{max-width:790px;font-size:1.07rem;line-height:1.85;color:#c0cde2}.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+  .scope-preview{border:1px solid #ffffff25;border-radius:1.4rem;padding:2rem;background:linear-gradient(140deg,#ffffff0b,#ffffff03)}
+  .scope-preview .eyebrow{line-height:1.8;color:#99bcf7}.scope-preview ol{padding-left:1.3rem;margin:1.6rem 0 2rem}
+  .scope-preview li{padding:.8rem 0 .8rem .4rem;border-bottom:1px solid #ffffff18;font-size:.97rem;line-height:1.6}
+  .scope-preview li::marker{color:#75a7ff}.scope-preview-foot{font-size:.78rem;color:#a5b8d5}
+  .detail-section-heading{margin-bottom:3rem}.detail-section-heading h2{font-size:clamp(2rem,3.6vw,3.3rem);line-height:1.13;letter-spacing:-.04em}
+  .detail-section-heading>p:last-child:not(.eyebrow){color:#53647c;line-height:1.7;max-width:640px}
+  .scope-row{display:grid;grid-template-columns:.25fr 1.5fr 1fr;gap:2rem;padding:2.3rem 0;border-top:1px solid #dce4ef}
+  .scope-row:last-child{border-bottom:1px solid #dce4ef}.scope-number{font-family:ui-monospace,monospace;color:#2d6be8;font-size:.9rem;padding-top:.3rem}
+  .scope-row h3{font-size:1.5rem;letter-spacing:-.025em;line-height:1.35;margin:0 0 1rem}
+  .scope-row p{line-height:1.8;color:#53647c;margin:0;max-width:680px}.scope-row ul{margin:0;padding:0;list-style:none}
+  .scope-row li{padding:.6rem 0 .6rem 1.6rem;position:relative;font-size:.93rem;line-height:1.6}
+  .scope-row li::before{content:'↗';position:absolute;left:0;color:#2767df}
+  .ai-detail-section,.related-section{background:#f4f7fc}.ai-service-card{padding:1.7rem}
+  .ai-service-card h3{font-size:1.25rem;margin:0 0 .8rem}.ai-service-card h3 a{display:flex;justify-content:space-between;gap:1rem;color:inherit;text-decoration:none}
+  .ai-service-card h3 a:hover{color:#2263d9}.ai-service-card p{margin:0;line-height:1.7;color:#53647c}
+  .process-section{background:#f4f7fc}.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+  .process-grid article{border-top:1px solid #cdd9eb;padding-top:1.8rem}.process-grid span{font-family:ui-monospace,monospace;color:#2767df;font-size:.8rem}
+  .process-grid h3{margin:1rem 0 .6rem;font-size:1.12rem;line-height:1.4}.process-grid p{color:#53647c;line-height:1.7;font-size:.95rem}
+  .faq-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem}.faq-heading h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.12;letter-spacing:-.04em}
+  .faq-heading p:not(.eyebrow){color:#53647c;line-height:1.7}.faq-heading a{display:inline-flex;gap:.6rem;color:#225ecb;text-decoration:none;font-weight:650;font-size:.93rem;margin-top:1rem}
+  .faq-list details{border-top:1px solid #dce4ef;padding:1.4rem 0}.faq-list details:last-of-type{border-bottom:1px solid #dce4ef}
+  .faq-list summary{display:flex;justify-content:space-between;gap:1.5rem;font-size:1.06rem;font-weight:650;line-height:1.5;cursor:pointer;list-style:none}
+  .faq-list summary::-webkit-details-marker{display:none}.faq-list summary span{color:#2864d8;font-size:1.3rem;font-weight:400}
+  .faq-list details[open] summary span{transform:rotate(45deg)}.faq-list details p{font-size:.97rem;line-height:1.8;color:#53647c;padding-right:2rem}
+  .source-note{font-size:.8rem;color:#6b7b91;line-height:1.6}.source-note a{color:inherit}
+  .related-heading{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:2rem}.related-heading h2{font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.035em;line-height:1.2}
+  .related-heading>a{white-space:nowrap;color:#245fc8;font-size:.9rem;font-weight:650}.related-card{padding:1.8rem;display:flex;flex-direction:column}
+  .related-card h3{font-size:1.2rem;line-height:1.4;margin:0 0 .8rem}.related-card h3 a{color:inherit;text-decoration:none}.related-card p{color:#53647c;line-height:1.7;font-size:.95rem;margin:0 0 1.5rem}
+  .related-link{color:#245fc8;text-decoration:none;margin-top:auto;font-size:.9rem;font-weight:650}
+  .detail-cta{display:grid;grid-template-columns:1.6fr .7fr;gap:3rem;align-items:center;background:#0e1c34;color:#fff;padding:3.5rem;border-radius:1.6rem}
+  .detail-cta h2{font-size:clamp(2rem,3.3vw,3rem);letter-spacing:-.04em;line-height:1.15;max-width:740px;margin:.8rem 0 1.3rem}.detail-cta p:not(.eyebrow){color:#bdcbe1;line-height:1.8;max-width:680px}
+  .detail-cta .delivery-note{font-size:.8rem;max-width:620px}.cta-actions{display:flex;flex-direction:column;gap:1.2rem;align-items:flex-start}.cta-actions>a:last-child{font-size:.9rem;color:#c3d8fa;text-decoration:none}
+  @media(max-width:950px){.detail-intro{grid-template-columns:1fr;gap:2rem}.scope-preview{max-width:720px}.scope-preview ol{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding-left:1.2rem}.scope-preview li{flex:1;min-width:160px}.scope-row{grid-template-columns:.15fr 1fr;gap:1rem 1.5rem}.scope-row ul{grid-column:2}.faq-layout{grid-template-columns:1fr;gap:2rem}.process-grid{grid-template-columns:repeat(2,1fr)}.detail-cta{grid-template-columns:1fr;gap:1.5rem}.related-heading{align-items:flex-start}}
+  @media(max-width:550px){.scope-preview{padding:1.4rem}.scope-preview ol{display:block}.scope-row{grid-template-columns:1fr}.scope-row ul{grid-column:1}.scope-number{padding:0}.process-grid{grid-template-columns:1fr}.detail-cta{padding:2rem 1.4rem}.related-heading{flex-direction:column}.back-link{margin-bottom:2rem}.hero-actions .button{width:100%;justify-content:center}}
+</style>

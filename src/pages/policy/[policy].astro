@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import policyData from '../../../data/policies.json';
+
+type PolicyBlock =
+  | { type: 'heading' | 'paragraph'; text: string }
+  | { type: 'list'; ordered: boolean; start: number; items: string[] };
+interface Policy {
+  slug: string;
+  title: string;
+  url: string;
+  description: string;
+  blocks: PolicyBlock[];
+}
+const policies = policyData.policies as Policy[];
+
+export const prerender = true;
+export function getStaticPaths() {
+  return (policyData.policies as Policy[]).map((policy) => ({ params: { policy: policy.slug }, props: { policy } }));
+}
+interface Props { policy: Policy }
+const { policy } = Astro.props;
+---
+<BaseLayout title={policy.title + ' | GoFizo'} description={policy.description} canonicalPath={policy.url} breadcrumbs={[{name:'Home',url:'/'},{name:'Policies',url:'/policy/'},{name:policy.title,url:policy.url}]}>
+  <section class="page-hero"><div class="container"><p class="eyebrow">GoFizo policies</p><h1>{policy.title}</h1></div></section>
+  <section class="section"><div class="container policy-layout">
+    <nav class="policy-navigation" aria-label="Policy navigation"><p class="eyebrow">Policies</p>{policies.map((item)=><a href={item.url} aria-current={item.slug===policy.slug?'page':undefined}>{item.title}</a>)}</nav>
+    <article class="prose policy-body" aria-label={policy.title}>
+      {policy.blocks.map((block) => {
+        if (block.type === 'heading') return <h2>{block.text}</h2>;
+        if (block.type === 'paragraph') return <p>{block.text}</p>;
+        if (block.type === 'list') return block.ordered
+          ? <ol start={block.start}>{block.items.map((item)=><li>{item}</li>)}</ol>
+          : <ul>{block.items.map((item)=><li>{item}</li>)}</ul>;
+        return null;
+      })}
+      <aside class="policy-question"><p>For questions, contact <a href="mailto:support@gofizo.com">support@gofizo.com</a>.</p></aside>
+    </article>
+  </div></section>
+</BaseLayout>
+<style>
+  .policy-layout{display:grid;grid-template-columns:240px minmax(0,800px);gap:5rem;align-items:start;justify-content:space-between}.policy-navigation{position:sticky;top:125px;display:flex;flex-direction:column;gap:.3rem}
+  .policy-navigation .eyebrow{font-size:.74rem;margin-bottom:1rem}.policy-navigation a{padding:.75rem 0;border-bottom:1px solid #dbe4f0;color:#5a6d86;font-size:.88rem;line-height:1.5;text-decoration:none}.policy-navigation a[aria-current=page]{color:#225ec9;font-weight:700}
+  .policy-body{max-width:none}.policy-body h2{font-size:1.6rem;line-height:1.35;letter-spacing:-.02em;margin-top:2.2rem}.policy-body p,.policy-body li{font-size:.98rem;line-height:1.9}.policy-body>p:first-child{font-weight:650;color:#1b2d48}
+  .policy-body ol,.policy-body ul{padding-left:1.5rem}.policy-body li{padding-left:.3rem}.policy-question{border-top:1px solid #dbe4f0;padding-top:2rem;margin-top:2.5rem}.policy-question p{font-size:.9rem}
+  @media(max-width:850px){.policy-layout{grid-template-columns:1fr;gap:2rem}.policy-navigation{position:static;max-width:600px}.policy-body h2{font-size:1.4rem}}
+</style>

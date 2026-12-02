@@ -1,0 +1,65 @@
+---
+import Seo from '@components/Seo.astro';
+import AnalyticsConsent from '@components/AnalyticsConsent.astro';
+import Logo from '@components/Logo.astro';
+import { site } from '@gofizo/site';
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  breadcrumbs?: { name: string; url: string }[];
+  schema?: Record<string, unknown>[];
+}
+const { breadcrumbs = [], ...seo } = Astro.props;
+const current = Astro.url.pathname;
+const nav = [{ name: 'Services', url: '/services/' }, { name: 'Our approach', url: '/company/' }, { name: 'Locations', url: '/locations/' }, { name: 'Insights', url: '/resources/' }];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080d20" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <Seo {...seo} breadcrumbs={breadcrumbs} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="/" aria-label="GoFizo home"><Logo /></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
+        <nav id="main-navigation" aria-label="Main navigation">
+          {nav.map(link => <a href={link.url} aria-current={current.startsWith(link.url) ? 'page' : undefined}>{link.name}</a>)}
+          <a class="button button-small button-primary" href="/contact/">Let's talk</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      {breadcrumbs.length > 0 && <div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{breadcrumbs.map((item, i) => <li>{i === breadcrumbs.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.url}>{item.name}</a>}</li>)}</ol></nav></div>}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand"><a class="wordmark" href="/" aria-label="GoFizo home"><Logo /></a><p>Thoughtful technology.<br />Practical business progress.</p><a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><h2>What we do</h2><a href="/services/web-design-development/">Web design & development</a><a href="/services/software-development/">Custom software</a><a href="/services/ai-automation/">AI & automation</a><a href="/services/digital-marketing/">Digital marketing</a><a href="/services/seo/">SEO & search visibility</a><a href="/services/">Explore all services</a></div>
+        <div><h2>Explore</h2><a href="/company/">Our approach</a><a href="/team/">Our disciplines</a><a href="/resources/">Insights</a><a href="/locations/usa/">United States</a><a href="/locations/uk/">United Kingdom</a><a href="/locations/canada/">Canada</a></div>
+        <div class="footer-contact"><h2>Start a conversation</h2><a href={site.telephoneHref}>{site.phone}</a><p>{site.address}</p><a class="button button-small button-outline" href="/contact/">Discuss your project</a></div>
+      </div>
+      <div class="container footer-bottom"><p>© {new Date().getFullYear()} {site.legalName}</p><a href="/data-sources/">Location data & attribution</a><a href="/policy/">Company policies</a><button type="button" class="analytics-preferences" data-analytics-preferences hidden>Analytics preferences</button><span>Built for what's next.</span></div>
+    </footer>
+    <AnalyticsConsent />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#main-navigation');
+      const setMenu = (open: boolean) => { toggle?.setAttribute('aria-expanded', String(open)); nav?.classList.toggle('is-open', open); };
+      toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); } });
+      document.addEventListener('click', e => { if (!nav?.contains(e.target as Node) && !toggle?.contains(e.target as Node)) setMenu(false); });
+    </script>
+  </body>
+</html>

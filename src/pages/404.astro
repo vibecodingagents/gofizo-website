@@ -1,0 +1,8 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+export const prerender = true;
+Astro.response.status = 404;
+---
+<BaseLayout title="Page Not Found | GoFizo" description="Find GoFizo services, location pages and contact information." noindex={true}>
+  <section class="container not-found"><span class="eyebrow">PAGE NOT FOUND</span><h1>Let's get you<br />back on track.</h1><p>That page doesn't exist at this address. Explore our services, find your location or start a conversation.</p><div class="button-row" style="justify-content:center"><a class="button button-primary" href="/services/">Explore services</a><a class="button button-outline" href="/locations/">Find your location</a></div></section>
+</BaseLayout>

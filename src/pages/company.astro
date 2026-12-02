@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+export const prerender = true;
+const principles = [
+  { title: 'Start with the business question', body: 'Define the problem, the people it affects and the result the work needs to support before choosing a technology.' },
+  { title: 'Make the scope understandable', body: 'Agree priorities, responsibilities and useful review points so everyone can see what belongs in the project.' },
+  { title: 'Connect the whole experience', body: 'Consider the customer journey alongside the application, integrations and operational work behind it.' },
+  { title: 'Plan for life after launch', body: 'Include ownership, documentation and support requirements in the conversation from the beginning.' },
+];
+---
+<BaseLayout title="About GoFizo | Digital, Software & AI Services" description="Meet GoFizo, a Bengaluru-based company bringing consulting, design, software, AI automation and digital marketing into connected project scopes." canonicalPath="/company/" breadcrumbs={[{name:'Home',url:'/'},{name:'Company',url:'/company/'}]}>
+  <section class="page-hero">
+    <div class="container company-hero">
+      <div><p class="eyebrow">About GoFizo</p><h1>Digital work,<br /><span>connected to business.</span></h1></div>
+      <p>From the first question to a working website, application or business workflow, useful technology starts with understanding what people need to do.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container company-intro">
+      <p class="eyebrow">Who we are</p>
+      <div><h2>Strategy, design and engineering in the same conversation.</h2><p>GoFizo brings together digital consulting, customer experience design, software engineering, data analytics, enterprise applications and cybersecurity. Our service scope also includes AI automation, voice and conversational experiences, websites and digital marketing.</p><p>We are based in Bengaluru, India. We offer remote project discussions for businesses in the USA, UK and Canada, with the working arrangements, communication and delivery scope agreed for each engagement.</p><a class="button button-primary" href="/services/">Explore our services </a></div>
+    </div>
+  </section>
+  <section class="section principles-section">
+    <div class="container"><div class="section-heading"><p class="eyebrow">How we approach a project</p><h2>Clear thinking.<br />Useful next steps.</h2></div><div class="grid-2">{principles.map((principle,index)=><article class="card principle"><span>{String(index+1).padStart(2,'0')}</span><h3>{principle.title}</h3><p>{principle.body}</p></article>)}</div></div>
+  </section>
+  <section class="section">
+    <div class="container company-details">
+      <div><p class="eyebrow">Based in Bengaluru</p><h2>A clear place to start the conversation.</h2><p>Tell us about your current process, your goals and the constraints that matter. We can discuss which services fit and what a practical starting scope could include.</p><a class="button button-primary" href="/contact/">Discuss your project </a></div>
+      <aside class="card details-card"><h3>GOFIZO PRIVATE LIMITED</h3><address>No.1, 3rd Floor, Acharaya college road<br />Ganapathi nagar, Chikkabanavara<br />Bengaluru, Karnataka, India – 560090</address><dl><div><dt>Email</dt><dd><a href="mailto:support@gofizo.com">support@gofizo.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+916360578997">+91 6360578997</a></dd></div></dl><p>Remote delivery arrangements are agreed for each project.</p></aside>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .page-hero{background:#0d1b33;color:#fff;padding-block:3.5rem 4.5rem}.page-hero .eyebrow{color:#98bbf7}.page-hero .button-outline{border-color:#8193b3;color:#fff}.page-hero .button-outline:hover{background:#ffffff0b}
+  .company-hero{display:grid;grid-template-columns:1.5fr .8fr;gap:4rem;align-items:end}
+  .company-hero h1{font-size:clamp(2.8rem,5.2vw,5.3rem);line-height:1.05;letter-spacing:-.055em;margin:1rem 0 0}.company-hero h1 span{color:#75aaff}
+  .company-hero>p{font-size:1.1rem;line-height:1.9;color:#bdcce3;max-width:470px;margin:0 0 .4rem}
+  .company-intro{display:grid;grid-template-columns:1fr 2fr;gap:3rem}.company-intro h2,.section-heading h2,.company-details h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 1.5rem}
+  .company-intro p:not(.eyebrow),.company-details>div>p:not(.eyebrow){color:#52627b;line-height:1.85;font-size:1.05rem;max-width:750px}.company-intro .button,.company-details .button{margin-top:1.2rem}
+  .principles-section{background:#f4f7fc}.section-heading{margin-bottom:2.5rem}.principle{padding:2rem}.principle>span{font-family:ui-monospace,monospace;font-size:.8rem;color:#2465db}
+  .principle h3{font-size:1.3rem;line-height:1.4;letter-spacing:-.02em;margin:1.7rem 0 .7rem}.principle p{color:#52627b;line-height:1.8;margin:0}
+  .company-details{display:grid;grid-template-columns:1.3fr 1fr;gap:5rem;align-items:start}.details-card{padding:2.3rem}.details-card h3{font-size:1rem;letter-spacing:.035em;margin:0 0 1.3rem}
+  .details-card address{font-style:normal;font-size:.96rem;line-height:1.9;color:#52627b}.details-card dl{margin:1.8rem 0}.details-card dl>div{padding:.8rem 0;border-top:1px solid #dce5f1;display:grid;grid-template-columns:4rem 1fr;gap:1rem}
+  .details-card dt{font-size:.8rem;color:#63758f}.details-card dd{margin:0;font-size:.93rem}.details-card a{color:#245fc8;text-decoration:none}.details-card>p{font-size:.8rem;line-height:1.7;color:#63758f}
+  @media(max-width:800px){.company-hero,.company-intro,.company-details{grid-template-columns:1fr;gap:2rem}.company-hero>p{max-width:650px}.details-card{padding:1.6rem}}
+</style>
