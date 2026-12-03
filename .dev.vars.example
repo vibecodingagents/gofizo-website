@@ -1,0 +1,5 @@
+# Local Worker secrets only. Never commit an actual .dev.vars file.
+# Configure the production equivalents with Cloudflare Worker secrets.
+MAIL_API_KEY=
+CONTACT_FROM_EMAIL=
+TURNSTILE_SECRET_KEY=
