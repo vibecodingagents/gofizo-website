@@ -121,7 +121,7 @@ The existing public policy wording is preserved in `data/policies.json`, with so
 
 - The Privacy Policy retains its **1 January 2023** effective date and needs review against actual hosting, email, analytics, consent and data handling.
 - The Terms include an unfinished severability sentence and mixed India/USA jurisdiction wording.
-- The Cancellation & Refund Policy contains the literal placeholder **`[insert contact details]`** and describes products that may not match the rebuilt service business.
+- The Cancellation & Refund Policy keeps its published no-refund terms. Its `[insert contact details]` placeholder was replaced with **support@gofizo.com** on owner instruction (3 December 2026). It still describes products that may not match the rebuilt service business.
 
 Review and approve the applicable text before production. The rebuild has not silently invented replacement legal terms.
 
